@@ -265,9 +265,11 @@ done
 ```
 
 ### 4. Delete stale local branches whose upstream is gone
+Safe delete only: if `git branch -d` refuses a branch, keep it and report it.
+
 ```bash
-git branch -vv | awk '/: gone]/ {print $1}' | while read -r b; do
-  [ -n "$b" ] && git branch -d "$b" 2>/dev/null || git branch -D "$b"
+git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | grep -F '[gone]' | cut -d' ' -f1 | while read -r b; do
+  git branch -d "$b"
 done
 ```
 
