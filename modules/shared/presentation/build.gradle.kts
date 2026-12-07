@@ -9,7 +9,11 @@ plugins {
 kotlin {
     android {
         namespace = "com.sangita.grantha.shared.presentation"
-        compileSdk = 37
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 1
+            }
+        }
         minSdk = 24
         withHostTest {}
         compilerOptions {

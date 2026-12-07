@@ -42,7 +42,7 @@ To ensure maximum code readability, type safety, and clean architecture, Kotlin 
 The multiplatform components reside in `modules/shared/`:
 - **`shared/domain/`**: Contains pure domain DTOs, network models, and business logic. It must remain 100% platform-independent and library-minimal. `src/commonMain` only; it still targets iosX64.
 - **`shared/presentation/`**: Intended for Compose Multiplatform UI components, themes, and screen definitions — but it is currently **scaffolded and empty: there is no `src/` directory yet**, only `build.gradle.kts`. Don't expect to find composables here today; the source sets below exist in the build file and materialize once the first file lands.
-  - Targets: `androidLibrary` (compileSdk 36, minSdk 24), `iosArm64`, `iosSimulatorArm64`. **iosX64 is intentionally dropped** — Compose Multiplatform 1.11.x stopped publishing x64 iOS artifacts; do not re-add it. iOS framework baseName is `presentation`.
+  - Targets: `androidLibrary` (compileSdk 37.1, minSdk 24), `iosArm64`, `iosSimulatorArm64`. **iosX64 is intentionally dropped** — Compose Multiplatform 1.11.x stopped publishing x64 iOS artifacts; do not re-add it. iOS framework baseName is `presentation`.
   - Compose dependencies are explicit catalog entries (`libs.compose.*`) — the `compose.*` plugin accessors are deprecated as of CMP 1.11; material3 rides its own version train.
 
 ## 3. Platform Abstractions (`expect` / `actual`)
