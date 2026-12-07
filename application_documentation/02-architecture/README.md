@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.3.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.4.0 |
+| **Last Updated** | 2026-12-01 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Navigation |
 
@@ -15,6 +15,7 @@ Start with [System architecture](./backend-system-design.md) and [Technology own
 ## In this section
 
 - [System architecture](./backend-system-design.md)
+- [Carnatic audio recognition in Rasika (draft design)](./carnatic-audio-recognition.md)
 - [Decisions](./decisions/README.md)
 - [Architecture Diagrams](./diagrams/README.md)
 - [Google Cloud Scaling Strategy (Cost-Effective, Global)](./google-cloud-scaling-strategy.md)

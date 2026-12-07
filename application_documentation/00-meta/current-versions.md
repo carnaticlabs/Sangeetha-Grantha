@@ -2,7 +2,7 @@
 |:---|:---|
 | **Status** | Active |
 | **Version** | 1.11.1 |
-| **Last Updated** | 2026-11-27 |
+| **Last Updated** | 2026-12-06 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -39,7 +39,7 @@
 
 | Library | Version | Purpose |
 |---------|---------|---------|
-| Kotlin | `2.4.21` | Language version |
+| Kotlin | `2.5.0` | Language version |
 | Ktor | `3.6.2` | HTTP server & client framework |
 | Exposed | `1.6.1` | SQL ORM (DSL-based) |
 | Koin | `4.2.2` | Dependency injection |
@@ -68,7 +68,7 @@
 | Library | Version | Purpose |
 |---------|---------|---------|
 | JWT (Auth0) | `4.6.2` | JWT token handling |
-| Google Auth | `1.58.0` | OAuth2 (future SSO) |
+| Google Auth | `1.59.0` | OAuth2 (future SSO) |
 | password4j | `1.8.4` | argon2id password hashing (TRACK-114) |
 
 ### Build & Packaging
@@ -82,7 +82,7 @@
 
 | Library | Version | Purpose |
 |---------|---------|---------|
-| MockK | `1.14.12` | Kotlin mocking framework |
+| MockK | `1.14.13` | Kotlin mocking framework |
 | AndroidX Test (core/runner) | `1.7.0` | Rasika Android instrumentation (TRACK-140 N01) |
 | AndroidX Test JUnit | `1.3.0` | `androidx.test.ext:junit` for `RasikaJourneyTest` |
 
@@ -98,7 +98,7 @@
 |---------|---------|---------|
 | React | `19.3.1` | UI framework |
 | TypeScript | `6.0.x` | Type-safe JavaScript (TypeScript 7 deferred — no programmatic API until 7.1) |
-| Vite | `8.4.0` | Build tool & dev server (Rolldown bundler) |
+| Vite | `8.4.1` | Build tool & dev server (Rolldown bundler) |
 
 ### Styling & UI
 
@@ -111,15 +111,15 @@
 | Library | Version | Purpose |
 |---------|---------|---------|
 | React Router | `7.18.7` | Client-side routing |
-| TanStack Query | `5.108.4` | Data fetching & caching |
+| TanStack Query | `5.108.5` | Data fetching & caching |
 
 ### Development & Testing
 
 | Library | Version | Purpose |
 |---------|---------|---------|
-| ESLint | `10.15.0` | Code linting (via `bun run`; needs Bun runtime). `eslint-plugin-react-hooks` pinned **7.0.1** — 7.1.1's `react-hooks/immutability` still errors on BulkImport/CuratorReview (TRACK-135 loading-loop). |
+| ESLint | `10.16.0` | Code linting (via `bun run`; needs Bun runtime). `eslint-plugin-react-hooks` pinned **7.0.1** — 7.1.1's `react-hooks/immutability` still errors on BulkImport/CuratorReview (TRACK-135 loading-loop). |
 | Vitest | `5.1.2` | Unit testing |
-| Playwright | `1.65.1` | E2E testing |
+| Playwright | `1.65.2` | E2E testing |
 
 ---
 
@@ -136,12 +136,12 @@
 | PyMuPDF | `2.2` | Primary PDF text extraction |
 | pdfplumber | `0.11.11` | Tabular PDF extraction fallback |
 | pytesseract | `0.3.13` | Tesseract OCR wrapper |
-| indic-transliteration | `2.3.83` | Script conversion (Devanagari ↔ Tamil/Telugu/etc.) |
+| indic-transliteration | `2.3.108` | Script conversion (Devanagari ↔ Tamil/Telugu/etc.) |
 | Pydantic | `2.14.4` | Schema validation |
-| Pydantic Settings | `2.16.3` | Environment-based config validation |
+| Pydantic Settings | `2.16.4` | Environment-based config validation |
 | psycopg | `3.3.9` | PostgreSQL driver (async-capable) |
-| google-genai | `>=2.0.0` (resolved `3.6.1`, extra `httpx`) | Unified Gemini SDK. 3.0 defaults to httpx2 and Developer API `v1`; the worker passes an httpx client and `api_version="v1beta"` so respx stubs and existing model routes stay in place (TRACK-124) |
-| RapidFuzz | `3.14.6` | Fast fuzzy matching |
+| google-genai | `>=2.0.0` (resolved `3.7.0`, extra `httpx`) | Unified Gemini SDK. 3.0 defaults to httpx2 and Developer API `v1`; the worker passes an httpx client and `api_version="v1beta"` so respx stubs and existing model routes stay in place (TRACK-124) |
+| RapidFuzz | `3.14.7` | Fast fuzzy matching |
 | HTTPX | `0.29.0` | Async HTTP client |
 | BeautifulSoup4 | `4.15.0` | HTML parsing |
 | structlog | `26.1.0` | Structured JSON logging |
@@ -180,10 +180,10 @@ Shared integration-test infrastructure (`IntegrationTestBase`, `SangitaPostgres`
 
 | Library | Version | Purpose |
 |---------|---------|---------|
-| Kotlin | `2.4.21` | Shared with backend |
-| Compose Multiplatform | `1.12.2` | Cross-platform UI (material3 `1.9.0` own train; icons-extended frozen `1.7.3`; iosX64 dropped by CMP 1.11+; **compileSdk 37** required by AndroidX Compose 1.12) |
-| JetBrains Lifecycle (KMP) | `2.11.0` | `lifecycle-runtime-compose` / `lifecycle-viewmodel-compose` companion to CMP 1.12 (TRACK-138) |
-| JetBrains Navigation Event (KMP) | `1.1.0` | `navigationevent-compose` companion to CMP 1.12; `NavigationEventHandler` replaces deprecated Compose `BackHandler` (TRACK-142) |
+| Kotlin | `2.5.0` | Shared with backend |
+| Compose Multiplatform | `1.13.0` | Cross-platform UI (material3 `1.13.0`, Jetpack Material3 1.5.0; icons-extended frozen `1.7.3`; iosX64 dropped by CMP 1.11+; **compileSdk 37.1** required by CMP 1.13) |
+| JetBrains Lifecycle (KMP) | `2.11.0` | `lifecycle-runtime-compose` / `lifecycle-viewmodel-compose` companion to CMP 1.13 (TRACK-138) |
+| JetBrains Navigation Event (KMP) | `1.1.0` | `navigationevent-compose` companion to CMP 1.13; `NavigationEventHandler` replaces deprecated Compose `BackHandler` (TRACK-142) |
 | Android Gradle Plugin | `9.5.3` | Android build (Gradle wrapper `9.7.1`, which meets AGP 9.5's Gradle 9.6.0 floor; Android Studio Rabbit 2 / 2026.2.2 or newer) |
 | Ktor Client | `3.6.2` | HTTP client |
 
@@ -195,7 +195,7 @@ Shared integration-test infrastructure (`IntegrationTestBase`, `SangitaPostgres`
 
 | Library | Version | Purpose |
 |---------|---------|---------|
-| Google Auth | `1.58.0` | SSO integration (future) |
+| Google Auth | `1.59.0` | SSO integration (future) |
 
 ---
 
@@ -211,6 +211,7 @@ Shared integration-test infrastructure (`IntegrationTestBase`, `SangitaPostgres`
 
 | Date | Change |
 |------|--------|
+| 2026-12-06 | Dependency refresh: Kotlin 2.4.21→2.5.0, Compose Multiplatform 1.12.2→1.13.0 (material3 1.9.0→1.13.0; Android compileSdk 37→37.1 on the app and presentation modules), Google Auth 1.58.0→1.59.0, MockK 1.14.12→1.14.13. Frontend: Vite 8.4.0→8.4.1, Playwright 1.65.1→1.65.2, TanStack Query 5.108.4→5.108.5, @vitejs/plugin-react 6.3.0→6.3.1, autoprefixer 10.7.0→10.7.1, @testing-library/user-event 14.6.13→14.6.14, ESLint 10.15.0→10.16.0, globals 17.14.0→17.15.0. Worker lock: indic-transliteration 2.3.83→2.3.108, pydantic-settings 2.16.3→2.16.4, rapidfuzz 3.14.6→3.14.7, google-genai 3.6.1→3.7.0. Floors in `pyproject.toml` were unchanged. Still held: TypeScript 7, jsdom 30.0.1, eslint-plugin-react-hooks 7.0.1. |
 | 2026-11-27 | Dependency refresh: AGP 9.5.2→9.5.3, Ktor 3.6.1→3.6.2 (catalog pin, 26 entries). Frontend: Vite 8.3.8→8.4.0, Vitest 5.1.1→5.1.2, React Router 7.18.6→7.18.7, PostCSS 8.5.33→8.5.34, @types/node 26.6.6→26.6.11, @types/react 19.3.0→19.3.3. Worker lock: indic-transliteration 2.3.82→2.3.83, httpx 0.28.1→0.29.0, PyMuPDF 2.1→2.2 (`pymupdf-layout` and `pymupdf4llm` followed to 2.2). Floors in `pyproject.toml` were unchanged. Vitest 5.1.2 guards the `channel.unref` call that failed under Bun; the `pool: 'threads'` override is retained but no longer required. Still held: TypeScript 7, jsdom 30.0.1, eslint-plugin-react-hooks 7.0.1. |
 | 2026-11-25 | Removed the JetBrains Space Compose repository (`maven.pkg.jetbrains.space`) from `settings.gradle.kts` and `tools/check-library-versions.py`: the host stopped resolving, which failed Gradle plugin resolution in CI. Stable Compose artifacts resolve from the remaining repositories. |
 | 2026-11-24 | Dependency refresh: AGP 9.5.1→9.5.2, Logback 1.6.6→1.6.8, PG JDBC 42.7.14→42.7.15, Micrometer 1.17.2→1.18.0, Google Auth 1.57.0→1.58.0, Flyway 13.12.2→13.13.0 (catalog + Compose + CI + worker `FLYWAY_IMAGE`). Frontend: React Router 7.18.6, TanStack Query 5.108.4, Playwright 1.65.1, Vitest 5.1.1, ESLint 10.15.0, typescript-eslint 8.74.0, autoprefixer 10.7.0, PostCSS 8.5.33, @testing-library/user-event 14.6.13, eslint-plugin-react-refresh 0.5.8, @testing-library/jest-dom 7.0.1→8.0.0. Worker: pdfplumber 0.11.11, pydantic 2.14.4, pydantic-settings 2.16.3, ruff 0.17.6, google-genai 3.6.1. Vitest runs with `pool: 'threads'` (Bun IPC has no `channel.unref`, which the 5.1.1 forks pool needs). Still held: TypeScript 7, jsdom 30.0.1, eslint-plugin-react-hooks 7.0.1. |

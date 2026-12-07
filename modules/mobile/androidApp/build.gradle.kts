@@ -6,7 +6,11 @@ plugins {
 
 android {
     namespace = "com.sangita.grantha.rasika"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     defaultConfig {
         applicationId = "com.sangita.grantha.rasika"
         minSdk = 24
