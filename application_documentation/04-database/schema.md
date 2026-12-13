@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.8.0 |
-| **Last Updated** | 2026-09-26 |
+| **Version** | 1.9.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -82,6 +82,12 @@ Use [versioned canon](./versioned-canon.md) for attribution and as-of semantics,
 | `document_embeddings` | A document's vector under one profile, with content hash |
 
 [Migration V58](../../database/migrations/V58__semantic_search_pgvector.sql) defines `vector(768)` storage, HNSW cosine indexing, and trigram indexing. Indexing scripts populate and refresh data separately from ordinary imports. [Search](../03-api/search.md) explains profile compatibility and visibility.
+
+## Sangati (TRACK-160, V71)
+
+[V71](../../database/migrations/V71__sangati_deity_reviews.sql) adds the storage for [published deity decisions](../06-backend/mutation-handlers.md#published-deity-decisions). The authoritative primary deity remains `krithis.deity_id`. A trigger increments `deity_revision` on changes, including changes made outside Sangati. The latest relevant decision and live citation determine link status in `sangati_review`. The latest review action is reported separately. The views are admin read models.
+
+`sangati_decisions` has per-work sequence and actor/request uniqueness. Each reversal points to a decision for the same work. `sangati_evidence` retains a citation and fingerprint independently of source row replacement. `sangati_anchors` projects work-owned lyric sections and source rows. Existing links initially carry no verification. Apply with Flyway. To disable curation, remove access to the admin routes and retain history. Use audited reversals for published corrections.
 
 ## 7. Schema evolution and verification
 

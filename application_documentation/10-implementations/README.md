@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.7.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.8.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Navigation |
 
@@ -11,6 +11,11 @@
 ---
 
 These reports connect features to their source changes, observed validation, and known limitations. They preserve evidence for a specific date/revision; use [feature status](../01-requirements/features/README.md) for current scope and [Conductor](../../conductor/tracks.md) for execution state.
+
+## Curator exploration
+
+- [TRACK-160 · Sangati graph and deity review](./track-160-sangati.md)
+- [TRACK-161 · Rāga wheel and tradition comparison](./track-161-raga-wheel.md)
 
 ## In this section
 
@@ -35,7 +40,7 @@ These reports connect features to their source changes, observed validation, and
 - [Purpose](./track-088-current-versions-update.md)
 - [Purpose](./track-089-dependency-updates-mar-2026.md)
 - [Goal](./track-091-comprehensive-raga-reference-data.md)
-- [Goal](./track-092-raga-tree-grid-ui.md)
+- [Original rāga tree grid (TRACK-092)](./track-092-raga-tree-grid-ui.md)
 - [Trinity Krithi Bulk Import](./track-093-trinity-krithi-bulk-import.md)
 - [Lyric Persistence Fix & Backfill](./track-094-lyric-persistence-fix-backfill.md)
 - [Import Pipeline Test & Validation](./track-095-import-pipeline-test-validation.md)

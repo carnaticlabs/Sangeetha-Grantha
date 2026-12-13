@@ -83,6 +83,19 @@ const KrithiEditor: React.FC = () => {
         return () => { cancelled = true; };
     }, [serverKrithi, krithiId, loadSections, loadKrithiTags]);
 
+    // A separate Sangati tab can change the published deity. Preserve all other unsaved fields.
+    useEffect(() => {
+        if (!krithiId || state.krithi.status !== 'PUBLISHED' || typeof BroadcastChannel === 'undefined') return;
+        const channel = new BroadcastChannel('sangati-decisions');
+        let closed = false;
+        channel.onmessage = async ({ data }) => {
+            if (data !== krithiId) return;
+            const refreshed = await loadKrithi(krithiId);
+            if (!closed && refreshed) dispatch({ type: 'SET_KRITHI', payload: { deity: refreshed.deity } });
+        };
+        return () => { closed = true; channel.close(); };
+    }, [krithiId, state.krithi.status, loadKrithi, dispatch]);
+
     // Handle Tab Changes (Lazy Loading)
     const handleTabChange = async (tab: typeof state.activeTab) => {
         dispatch({ type: 'SET_ACTIVE_TAB', payload: tab });

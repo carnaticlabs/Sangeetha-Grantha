@@ -28,6 +28,119 @@ tags:
   - name: Notation
 
 paths:
+  /v1/admin/sangati/queue:
+    get:
+      tags: [Admin]
+      summary: Sangati queue
+      parameters:
+        - {name: page, in: query, required: false, schema: {type: integer}}
+        - {name: q, in: query, required: false, schema: {type: string}}
+        - {name: composer, in: query, required: false, schema: {type: string, format: uuid}}
+        - {name: raga, in: query, required: false, schema: {type: string, format: uuid}}
+        - {name: place, in: query, required: false, schema: {type: string, format: uuid}}
+        - {name: status, in: query, required: false, schema: {type: string}}
+        - {name: evidence, in: query, required: false, schema: {type: string}}
+        - {name: outcome, in: query, required: false, schema: {type: string}}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SangatiPage'}
+        '400': {description: Invalid input}
+        '401': {description: Sign in required}
+        '403': {description: Active admin role required}
+        '404': {description: Unknown catalogue entry}
+  /v1/admin/sangati/search:
+    get:
+      tags: [Admin]
+      summary: Sangati search
+      parameters:
+        - {name: q, in: query, required: false, schema: {type: string}}
+        - {name: kind, in: query, required: false, schema: {type: string}}
+        - {name: page, in: query, required: false, schema: {type: integer}}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/SangatiNode'}}
+        '400': {description: Invalid input}
+        '401': {description: Sign in required}
+        '403': {description: Active admin role required}
+        '404': {description: Unknown catalogue entry}
+  /v1/admin/sangati/neighbourhood/{id}:
+    get:
+      tags: [Admin]
+      summary: Sangati neighbourhood/{id}
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {name: page, in: query, required: false, schema: {type: integer}}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SangatiGraph'}
+        '400': {description: Invalid input}
+        '401': {description: Sign in required}
+        '403': {description: Active admin role required}
+        '404': {description: Unknown catalogue entry}
+  /v1/admin/sangati/path:
+    get:
+      tags: [Admin]
+      summary: Sangati path
+      parameters:
+        - {name: from, in: query, required: true, schema: {type: string, format: uuid}}
+        - {name: to, in: query, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SangatiGraph'}
+        '400': {description: Invalid input}
+        '401': {description: Sign in required}
+        '403': {description: Active admin role required}
+        '404': {description: Unknown catalogue entry}
+  /v1/admin/sangati/works/{id}:
+    get:
+      tags: [Admin]
+      summary: Sangati works/{id}
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SangatiDetail'}
+        '400': {description: Invalid input}
+        '401': {description: Sign in required}
+        '403': {description: Active admin role required}
+        '404': {description: Unknown catalogue entry}
+  /v1/admin/sangati/works/{id}/decisions:
+    post:
+      tags: [Admin]
+      summary: Sangati works/{id}/decisions
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/SangatiDecision'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SangatiReceipt'}
+        '400': {description: Invalid input}
+        '401': {description: Sign in required}
+        '403': {description: Active admin role required}
+        '404': {description: Unknown catalogue entry}
+        '409': {description: Version conflict or reused request key}
   "/v2/catalogue/krithis":
     "get":
       "tags":
@@ -2015,6 +2128,107 @@ components:
         a valid token without the role yields 403.
 
   schemas:
+    SangatiNode:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        kind: {type: string, enum: [work, composer, raga, tala, place, deity, cycle, tag, keyword]}
+        slug: {type: string}
+        matchedBy: {type: string}
+        form: {type: string}
+        name: {type: string}
+        context: {type: string}
+    SangatiEdge:
+      type: object
+      properties:
+        node: {$ref: '#/components/schemas/SangatiNode'}
+        relation: {type: string}
+        position: {type: integer}
+        music:
+          type: array
+          description: Related tāla and ordered rāga nodes of a neighbouring work, excluding the focus.
+          items: {$ref: '#/components/schemas/SangatiNode'}
+    SangatiGraph:
+      type: object
+      properties:
+        focus: {$ref: '#/components/schemas/SangatiNode'}
+        edges: {type: array, items: {$ref: '#/components/schemas/SangatiEdge'}}
+        total: {type: integer}
+        limited: {type: boolean}
+        semantics:
+          type: array
+          description: All semantic neighbours of the focused work across pages.
+          items: {$ref: '#/components/schemas/SangatiNode'}
+    SangatiWork:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        title: {type: string}
+        form: {type: string}
+        composer: {$ref: '#/components/schemas/SangatiNode'}
+        ragas: {type: array, items: {$ref: '#/components/schemas/SangatiNode'}}
+        tala: {$ref: '#/components/schemas/SangatiNode'}
+        place: {$ref: '#/components/schemas/SangatiNode'}
+        deity: {$ref: '#/components/schemas/SangatiNode'}
+        status: {type: string}
+        outcome: {type: string}
+        clues: {type: array, items: {type: string}}
+    SangatiPage:
+      type: object
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/SangatiWork'}}
+        total: {type: integer}
+        counts: {type: object, additionalProperties: {type: integer}}
+    SangatiAnchor:
+      type: object
+      properties:
+        anchor: {type: string}
+        label: {type: string}
+        content: {type: string}
+        url: {type: string}
+        fingerprint: {type: string}
+    SangatiEvent:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        action: {type: string}
+        actor: {type: string}
+        date: {type: string}
+        reason: {type: string}
+        before: {type: string, format: uuid}
+        after: {type: string, format: uuid}
+        candidate: {type: string, format: uuid}
+        clue: {type: string}
+        anchor: {type: string}
+        locator: {type: string}
+        excerpt: {type: string}
+        reverses: {type: string, format: uuid}
+    SangatiDetail:
+      type: object
+      properties:
+        work: {$ref: '#/components/schemas/SangatiWork'}
+        version: {type: string}
+        evidence: {type: array, items: {$ref: '#/components/schemas/SangatiAnchor'}}
+        history: {type: array, items: {$ref: '#/components/schemas/SangatiEvent'}}
+        deities: {type: array, items: {$ref: '#/components/schemas/SangatiNode'}}
+    SangatiDecision:
+      type: object
+      required: [requestId, version, action, reason]
+      properties:
+        action: {type: string, enum: [ADD, REPLACE, CLEAR, VERIFY, DISPUTE, PROPOSE, REJECT, DEFER, INDETERMINATE, INAPPLICABLE, REVERSE]}
+        requestId: {type: string, format: uuid}
+        version: {type: string}
+        reason: {type: string}
+        target: {type: string, format: uuid}
+        anchor: {type: string}
+        locator: {type: string}
+        excerpt: {type: string}
+        clue: {type: string}
+        reverses: {type: string, format: uuid}
+    SangatiReceipt:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
 
     LanguageCode:
       type: string

@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 4.1.1 |
-| **Last Updated** | 2026-11-27 |
+| **Version** | 4.2.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Evidence record |
 
@@ -13,6 +13,10 @@
 > [!NOTE]
 > Historical evidence: results, counts, commands, and observations below belong to the original work described here. The editorial update date is not a new test or corpus verification. For present behavior, use [current feature map](./../01-requirements/features/README.md).
 
+
+## December 2026 follow-up
+
+The [6 December dependency refresh](./current-versions.md#version-history) updated the shared and browser toolchains. On 13 December, [Sangati](../10-implementations/track-160-sangati.md) added a published catalogue graph and audited deity decisions. The [rāga wheel](../10-implementations/track-161-raga-wheel.md) added family browsing and provisional name comparison. The earlier timeline below retains its original evidence.
 
 ## From Vision to Production-Ready Platform
 

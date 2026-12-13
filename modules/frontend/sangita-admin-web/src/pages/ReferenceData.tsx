@@ -1,6 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import { initialExplorer, reveal } from '../utils/ragaNavigation';
+import { useQueryClient } from '@tanstack/react-query';
+import { useRagas, ragaKey } from '../hooks/useRagas';
+import { classifyRagas, searchRagas } from '../utils/ragaFamilies';
+import type { Raga } from '../types';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useEntityCrud, EntityType } from '../hooks/useEntityCrud';
-import { EntityList, RagaTreeGrid, ComposerForm, RagaForm, TalaForm, TempleForm, DeityForm } from '../components/reference-data';
+import { EntityList, RagaExplorer, ComposerForm, RagaForm, TalaForm, TempleForm, DeityForm } from '../components/reference-data';
 
 type ViewMode = 'HOME' | 'LIST' | 'FORM';
 
@@ -9,18 +14,55 @@ const ReferenceData: React.FC = () => {
 
     const [viewMode, setViewMode] = useState<ViewMode>('HOME');
     const [activeEntity, setActiveEntity] = useState<EntityType | null>(null);
-    const [entityData, setEntityData] = useState<any[]>([]);
-    const [selectedItem, setSelectedItem] = useState<any | null>(null);
+    const [entityData, setEntityData] = useState<unknown[]>([]);
+    const [selectedItem, setSelectedItem] = useState<{ id: string } | null>(null);
+
+    const client = useQueryClient();
+    const catalog = useRagas(activeEntity === 'Ragas');
+    const families = useMemo(() => classifyRagas(catalog.data ?? []), [catalog.data]);
+    const [navigation, setNavigation] = useState(initialExplorer);
+    const [pending, setPending] = useState<{ id: string; deleted: boolean } | null>(null);
+    const restore = useRef<string | null>(null);
+
+    useEffect(() => {
+        if (viewMode !== 'LIST' || activeEntity !== 'Ragas' || catalog.isFetching || catalog.isError) return;
+        if (restore.current) {
+            const target = restore.current === 'create'
+                ? document.querySelector<HTMLElement>('.rw-create')
+                : Array.from(document.querySelectorAll<HTMLElement>('.rw [data-edit-id]'))
+                    .find(el => el.dataset.editId === restore.current);
+            (target ?? document.querySelector<HTMLElement>('.rw select, .rw input'))?.focus();
+            restore.current = null;
+        }
+    }, [viewMode, activeEntity, catalog.isFetching, catalog.isError, navigation]);
+
+    const refreshRagas = async (id: string, deleted = false) => {
+        setPending({ id, deleted });
+        await client.invalidateQueries({ queryKey: ragaKey, exact: true, refetchType: 'none' });
+        const result = await catalog.refetch();
+        setViewMode('LIST');
+        if (!result.isSuccess) return;
+        const refreshed = classifyRagas(result.data);
+        const entry = refreshed.byId.get(id);
+        setNavigation(previous => {
+            if (!entry) return { ...previous, id: undefined, notice: deleted ? 'Record deleted.' : 'Record unavailable after refresh.' };
+            const match = !previous.query.trim() || searchRagas(refreshed, previous.query).some(hit =>
+                'raga' in hit ? hit.raga.id === id : 'position' in entry && entry.position === hit.position);
+            return { ...reveal(previous, entry), showEdited: !match, notice: match ? 'Catalogue refreshed.' : 'Saved record no longer matches your search.' };
+        });
+        setPending(null);
+    };
 
     useEffect(() => {
         loadStats();
     }, [loadStats]);
 
     const handleEntityClick = async (type: EntityType) => {
+        setPending(null);
         setActiveEntity(type);
         setViewMode('LIST');
         setSelectedItem(null);
-        // Load data
+        if (type === 'Ragas') return;
         const data = await loadData(type);
         setEntityData(data);
     };
@@ -37,20 +79,29 @@ const ReferenceData: React.FC = () => {
     };
 
     const handleCreate = () => {
+        if (activeEntity === 'Ragas') restore.current = 'create';
         setSelectedItem(null);
         setViewMode('FORM');
     };
 
-    const handleEdit = (item: any) => {
+    const handleEdit = (item: { id: string }) => {
+        if (activeEntity === 'Ragas') restore.current = item.id;
         setSelectedItem(item);
         setViewMode('FORM');
     };
 
-    const handleDelete = async (item: any) => {
+    const handleDelete = async (item: { id: string }) => {
         if (activeEntity) {
             const success = await deleteEntity(activeEntity, item.id);
+            if (!success && activeEntity === 'Ragas') {
+                setNavigation(previous => ({ ...previous, notice: 'Delete failed. The record is still listed.' }));
+            }
             if (success) {
-                // Refresh list
+                if (activeEntity === 'Ragas') {
+                    loadStats();
+                    await refreshRagas(item.id, true);
+                    return;
+                }
                 const data = await loadData(activeEntity);
                 setEntityData(data);
                 loadStats(); // Refresh stats too
@@ -58,9 +109,14 @@ const ReferenceData: React.FC = () => {
         }
     };
 
-    const handleSave = async (data: any) => {
+    const handleSave = async (data: unknown) => {
         if (activeEntity) {
-            await saveEntity(activeEntity, data, selectedItem?.id);
+            const saved = await saveEntity(activeEntity, data, selectedItem?.id);
+            if (activeEntity === 'Ragas') {
+                loadStats();
+                await refreshRagas((saved as Raga).id ?? selectedItem?.id);
+                return;
+            }
             // Refresh list and go back
             const refreshedData = await loadData(activeEntity);
             setEntityData(refreshedData);
@@ -70,9 +126,9 @@ const ReferenceData: React.FC = () => {
     };
 
     const renderCard = (title: string, count: number, description: string, colorClass: string, type: EntityType) => (
-        <div
+        <button type="button"
             onClick={() => handleEntityClick(type)}
-            className="bg-surface-light border border-border-light rounded-xl p-6 hover:shadow-md transition-all cursor-pointer group relative overflow-hidden hover:-translate-y-1"
+            className="text-left bg-surface-light border border-border-light rounded-xl p-6 hover:shadow-md transition-all cursor-pointer group relative overflow-hidden hover:-translate-y-1"
         >
             <div className={`absolute top-0 left-0 w-1 h-full ${colorClass}`}></div>
             <div className="flex justify-between items-start mb-4">
@@ -84,7 +140,7 @@ const ReferenceData: React.FC = () => {
                 <span>Manage {title}</span>
                 <span className="material-symbols-outlined text-[16px] ml-1">arrow_forward</span>
             </div>
-        </div>
+        </button>
     );
 
     if (viewMode === 'HOME') {
@@ -109,12 +165,21 @@ const ReferenceData: React.FC = () => {
     }
 
     if (viewMode === 'LIST' && activeEntity) {
+        if (activeEntity === 'Ragas' && (catalog.isPending || catalog.isError || (pending && catalog.isFetching))) {
+            return <div className="rw space-y-3">
+                <button onClick={handleBack}>Reference Data</button>
+                {catalog.isError ? <div role="alert">Could not {catalog.data ? 'refresh' : 'load'} the catalogue.
+                    <button onClick={() => pending ? refreshRagas(pending.id, pending.deleted) : catalog.refetch()}>Retry</button>
+                </div> : <p role="status">Loading ragas…</p>}
+            </div>;
+        }
         return (
             <div className={activeEntity === 'Ragas' ? 'max-w-7xl mx-auto pb-12' : 'max-w-5xl mx-auto pb-12'}>
                 {activeEntity === 'Ragas' ? (
-                    <RagaTreeGrid
-                        data={entityData}
-                        loading={loading && entityData.length === 0}
+                    <RagaExplorer
+                        families={families}
+                        state={navigation}
+                        update={patch => setNavigation(previous => ({ ...previous, notice: undefined, ...patch }))}
                         onEdit={handleEdit}
                         onDelete={handleDelete}
                         onCreate={handleCreate}
@@ -148,7 +213,7 @@ const ReferenceData: React.FC = () => {
                 {/* Header */}
                 <div className="space-y-4 mb-8">
                     <nav className="flex items-center gap-2 text-sm text-ink-500">
-                        <span className="hover:text-primary transition-colors cursor-pointer" onClick={() => setViewMode('HOME')}>Reference Data</span>
+                        <span className="hover:text-primary transition-colors cursor-pointer" onClick={() => { setViewMode('HOME'); setActiveEntity(null); }}>Reference Data</span>
                         <span className="material-symbols-outlined text-base">chevron_right</span>
                         <span className="hover:text-primary transition-colors cursor-pointer" onClick={() => setViewMode('LIST')}>{activeEntity}</span>
                         <span className="material-symbols-outlined text-base">chevron_right</span>
@@ -166,7 +231,7 @@ const ReferenceData: React.FC = () => {
 
                 <div className="bg-surface-light rounded-xl shadow-sm border border-border-light overflow-hidden p-6 md:p-8">
                     {activeEntity === 'Composers' && <ComposerForm {...commonProps} />}
-                    {activeEntity === 'Ragas' && <RagaForm {...commonProps} />}
+                    {activeEntity === 'Ragas' && <RagaForm {...commonProps} initialData={selectedItem as Raga | undefined} families={families} />}
                     {activeEntity === 'Talas' && <TalaForm {...commonProps} />}
                     {activeEntity === 'Temples' && <TempleForm {...commonProps} />}
                     {activeEntity === 'Deities' && <DeityForm {...commonProps} />}

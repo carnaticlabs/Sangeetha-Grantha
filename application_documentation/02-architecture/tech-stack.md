@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.6.0 |
-| **Last Updated** | 2026-11-24 |
+| **Version** | 1.7.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -42,7 +42,7 @@ The worker requires Python 3.14 or newer. Rust is still pinned in mise for archi
 
 Rasika, public catalogue V1/V2, curator/sourcing, versioned canon, raga identity, and hybrid/semantic search are implemented to the boundaries described in the [feature map](../01-requirements/features/README.md). Native device acceptance, some sourcing responses, later metadata exploration, and production deployment remain incomplete.
 
-AWS/GCP diagrams describe deployment options rather than a running production environment. OAuth/OTP and graph exploration are not dependencies of the current working release.
+AWS/GCP diagrams describe deployment options rather than a running production environment. Interactive OAuth/OTP remains planned. [Sangati](../10-implementations/track-160-sangati.md) uses Kotlin and PostgreSQL for graph traversal. The [rāga wheel](../10-implementations/track-161-raga-wheel.md) uses React and SVG. Neither feature requires another database or rendering service.
 
 [System architecture](./backend-system-design.md) · [Flyway decision](./decisions/ADR-013-db-migration-with-flyway.md) · [Onboarding](../00-onboarding/getting-started.md)
 

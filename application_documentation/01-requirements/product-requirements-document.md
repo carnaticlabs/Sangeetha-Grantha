@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.4.0 |
-| **Last Updated** | 2026-11-13 |
+| **Version** | 1.5.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -44,7 +44,7 @@ Editor, reviewer, and ingestion operator are workflow personas. The implemented 
 
 ### Outside the current release
 
-Audio playback, animated notation/tala, public editing, annotations, monetization, public account sync, downloadable offline catalogue packs, and store distribution are not part of the current working Rasika release. A public read-only web application, Graph Explorer, conversational search, and production cloud rollout require separate delivery decisions.
+Audio playback, animated notation/tala, public editing, annotations, monetization, public account sync, downloadable offline catalogue packs, and store distribution are not part of the current working Rasika release. A public read-only web application, public graph browsing, conversational search, and production cloud rollout require separate delivery decisions.
 
 ## 4. Musical and editorial correctness
 
@@ -73,6 +73,8 @@ Public reads use allowlisted catalogue DTOs. Rasika consumes `/v2/catalogue`, in
 See the [mobile PRD](./mobile/prd.md) and [Rasika experience](../05-frontend/mobile/rasika-discovery-experience.md). Native builds and shared tests exist; native journey execution and TalkBack/VoiceOver proof remain outstanding acceptance work.
 
 ## 6. Curator Console requirements
+
+Curators can follow published associations and review a deity attribution in [Sangati](../05-frontend/admin-web/sangati.md). The [rāga wheel](../05-frontend/admin-web/raga-wheel.md) shows which rāgas have a recorded parent in the reference catalogue. A shared position or a graph connection alone cannot establish a scholarly claim.
 
 The console must support catalogue editing, reference management, import review, and source verification as a connected workflow.
 

@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.2.0 |
-| **Last Updated** | 2026-09-30 |
+| **Version** | 1.3.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -92,6 +92,16 @@ Sources: [RasikaSearchService](../../modules/backend/api/src/main/kotlin/com/san
 ## Curator preview of mobile search (TRACK-158)
 
 The Curator Console's [Mobile Preview](../05-frontend/admin-web/mobile-preview.md) runs this same V2 pipeline through admin-gated routes: `POST /v1/admin/preview/search/{hybrid|semantic}` wraps the unchanged V2 response with an explanation (active profile, the floor, every macro candidate and why it was hidden) and, for `scope: INCLUDE_UNPUBLISHED`, the ids of unpublished results. `GET /v1/admin/preview/krithis/{id}/index-status` reports whether the search index may be behind an edit, from timestamps. These routes are read-only, rate-limited to 20 requests per minute per curator and not recorded in the mobile usage log.
+
+## Console relationship searches
+
+| Question | Lookup | How to interpret a result |
+|:---|:---|:---|
+| Which family contains Bālahamsa? | [Rāga explorer](../05-frontend/admin-web/raga-wheel.md) searches the loaded catalogue and comparison names. Exact names rank first and a whole number selects a position. | A catalogue child resolves by parent ID. A tradition name selects a position only. |
+| Which works connect a rāga to a composer? | [Sangati](../05-frontend/admin-web/sangati.md) searches published graph nodes and follows labelled links. | A term in an indexed overview can lead to a work. Refresh the index after source changes before relying on keyword coverage. |
+| Which dedications still need review? | The Sangati queue filters titles, composer, rāga, place and evidence before counting statuses. | The open pool excludes deferred, indeterminate and inapplicable gaps. A lead needs curator review. |
+
+These lookups do not request a query embedding. See the [UI-to-API map](./ui-to-api-mapping.md).
 
 ## Ranking and result identity
 

@@ -133,9 +133,10 @@ export const MetadataTab: React.FC<TabProps> = ({ krithi, onChange, referenceDat
                                 label="Deity"
                                 value={krithi.deity?.name}
                                 onModify={() => openModal('DEITY')}
-                                disabled={readOnly}
+                                disabled={readOnly || krithi.status === "PUBLISHED"}
                                 placeholder="Select Deity"
                             />
+                            {krithi.status === "PUBLISHED" && <a className="text-sm text-accent font-semibold self-center" target="_blank" rel="noopener" href={`/sangati?work=${krithi.id}`}>Review deity in Sangati ↗</a>}
                             <ReferenceField
                                 label="Temple"
                                 value={krithi.temple?.name || krithi.temple?.canonicalName}

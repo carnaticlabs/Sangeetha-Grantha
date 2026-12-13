@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.1.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.2.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -53,9 +53,11 @@ charanams, chittaswarams, etc. Modeled in `krithi_sections` and linked
 to per-variant text via `krithi_lyric_sections`.
 
 **Melakarta**  
-Parent raga in the traditional 72-melakarta system. Some ragas in the
-catalog are melakartas; others are janya ragas with an optional
-`parent_raga_id`.
+A parent rāga in the 72-position system. The [wheel](../05-frontend/admin-web/raga-wheel.md) groups six consecutive positions into each chakra. A shared number across traditions does not establish identity.
+
+**Direct janya**
+
+An unnumbered catalogue row whose `parent_raga_id` resolves to one valid numbered parent. An unnumbered row with no parent is **Unplaced**. A broken link or conflicting number belongs in **Needs review**.
 
 **Raga**  
 Melodic framework for a Krithi. Each raga entry captures name,
@@ -69,6 +71,10 @@ Composition that employs multiple ragas in sequence. Modeled by
 **Sampradaya / Patantharam**  
 Lineage or school-specific rendition of a Krithi. Represented via the
 `sampradayas` table and referenced from `krithi_lyric_variants`.
+
+**Sangati**
+
+The [curator workspace](../05-frontend/admin-web/sangati.md) for exploring published catalogue associations and reviewing deity attributions. A clue suggests an investigation. A decision records a curator’s judgement.
 
 **Script**  
 Writing system used for storing lyrics (e.g. Tamil, Telugu, Devanagari,

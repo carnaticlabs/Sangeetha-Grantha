@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.3.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.4.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Navigation |
 
@@ -18,7 +18,7 @@ Start with [Schema](./schema.md), then read [Migrations](./migrations.md), [Vers
 - [Flyway migrations and reference data](./migrations.md)
 - [Raga identity and curator resolution](./raga-identity.md)
 - [Schema & API Alignment (Sangita Grantha)](./schema-validation.md)
-- [Database schema guide](./schema.md)
+- [Database schema guide](./schema.md), including [Sangati decisions and citations](./schema.md#sangati-track-160-v71)
 - [Versioned canon and provenance](./versioned-canon.md)
 
 ---

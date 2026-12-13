@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 2.3.2 |
-| **Last Updated** | 2026-11-27 |
+| **Version** | 2.4.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 
 # Sangeetha Grantha
@@ -67,6 +67,11 @@ The Curator Console supports composition editing, section and lyric variants, no
 
 Search offers three modes: lexical matching for familiar titles and phrases, semantic retrieval for meaning, and hybrid retrieval combining both. Semantic and hybrid search use a separately populated embedding index; a fresh database does not contain indexed compositions.
 
+Two console views help curators investigate relationships.
+
+- **[Sangati](./application_documentation/05-frontend/admin-web/sangati.md)** connects published works, composers, rāgas, tālas, places and collections. Trace a path, inspect the evidence and review a published work’s deity attribution. A proposal records a lead. A confirmed link change updates the published work.
+- **[Rāga wheel](./application_documentation/05-frontend/admin-web/raga-wheel.md)** opens under **Reference Data → Ragas**. Search by number or name, inspect direct janyas and recorded scales, or switch to Table, Unplaced or Needs review. Comparing Sampūrṇa and Asampūrṇa names at one position leaves catalogue parentage unchanged.
+
 The ingestion pipeline accepts source manifests and extraction requests, processes supported HTML/PDF sources in Python, and passes canonical extraction payloads to Kotlin for matching and persistence. Ambiguous raga identities go to curator resolution. Accepted changes can retain section-level provenance through the versioned canon.
 
 Start with the [curator guide](./application_documentation/05-frontend/admin-web/ui-specs.md), [ingestion guide](./application_documentation/01-requirements/features/bulk-import/02-implementation/technical-implementation-guide.md), or [search guide](./application_documentation/03-api/search.md).
@@ -78,8 +83,12 @@ flowchart LR
     R[Rasika Android / iOS] --> C[Public catalogue V2]
     A[Curator Console] --> E[Editorial and sourcing API]
     A --> S[Lexical / hybrid / semantic search]
+    A --> G[Sangati graph and deity review]
+    A --> F[Rāga wheel and table]
+    F --> E
     C --> D[(PostgreSQL + pgvector)]
     E --> D
+    G --> D
     S --> D
     E --> Q[Extraction queue]
     Q --> W[Python extraction worker]
@@ -128,6 +137,7 @@ A new database contains schema and reference data. Import or load development sa
 | Backend tests, including database-backed tests | `make test` |
 | Backend integration tests | `make test-integration` |
 | Admin web unit tests | `make test-frontend` |
+| Isolated rāga wheel browser tests | [Playwright setup and command](./application_documentation/07-quality/README.md#curator-exploration) |
 | Shared mobile JVM tests | `make test-mobile` |
 | Android debug build / iOS simulator build | `make mobile-android` / `make mobile-ios` |
 | Check documentation links | `make check-docs` |
@@ -137,15 +147,16 @@ A new database contains schema and reference data. Import or load development sa
 
 ## Project status and next steps
 
-Implemented capabilities include the public catalogue, Rasika browsing, reading, collections, kshetras and facets, Mobile Preview, the curator and sourcing workflows, hybrid/semantic search, raga aliases and controlled resolution, versioned canon, and Flyway/Testcontainers infrastructure. “Implemented” describes repository behavior; it does not certify production deployment or native-device acceptance.
+Implemented capabilities include the public catalogue, Rasika browsing, reading, collections, kshetras and facets, Mobile Preview, Sangati, the rāga explorer, the curator and sourcing workflows, hybrid/semantic search, raga aliases and controlled resolution, versioned canon, and Flyway/Testcontainers infrastructure. “Implemented” describes repository behavior; it does not certify production deployment or native-device acceptance.
 
-Open work includes Rasika's native release gate and later discovery releases, completing the Syama Sastri and Tyagaraja edition adjudication (TRACK-148, TRACK-149), payload convergence, the remaining corpus-reingestion closure, interactive OAuth/OTP authentication, and production rollout. The [feature map](./application_documentation/01-requirements/features/README.md) explains the boundaries; [Conductor](./conductor/tracks.md) records execution status.
+The rāga comparison remains provisional. Asampūrṇa positions 13 and 14 await review. Open work also includes Rasika's native release gate and later discovery releases, completing the Syama Sastri and Tyagaraja edition adjudication (TRACK-148, TRACK-149), payload convergence, the remaining corpus-reingestion closure, interactive OAuth/OTP authentication, and production rollout. The [feature map](./application_documentation/01-requirements/features/README.md) explains the boundaries; [Conductor](./conductor/tracks.md) records execution status.
 
 ## Find your next document
 
 | You want to… | Start here |
 |:---|:---|
 | Understand the product and musicological rules | [Product requirements](./application_documentation/01-requirements/product-requirements-document.md), [domain model](./application_documentation/01-requirements/domain-model.md) |
+| Investigate catalogue relationships | [Sangati decisions](./application_documentation/10-implementations/track-160-sangati.md), [Rāga families](./application_documentation/10-implementations/track-161-raga-wheel.md) |
 | Explore search and embeddings | [Search guide](./application_documentation/03-api/search.md), [embeddings guide](./application_documentation/09-ai/embeddings.md), [Track 145 implementation](./application_documentation/10-implementations/track-145-dikshitar-kshetra-musicological-metadata.md) |
 | Integrate a client | [API contract](./application_documentation/03-api/api-contract.md), [request examples](./application_documentation/03-api/api-examples.md) |
 | Understand storage and provenance | [Schema](./application_documentation/04-database/schema.md), [versioned canon](./application_documentation/04-database/versioned-canon.md) |

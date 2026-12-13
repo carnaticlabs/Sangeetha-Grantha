@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.3.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.4.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Navigation |
 
@@ -14,7 +14,7 @@ Use [API contract](./api-contract.md) for mounted routes and [examples](./api-ex
 
 ## In this section
 
-- [API contract](./api-contract.md)
+- [API contract](./api-contract.md), including [Sangati](./api-contract.md#sangati-curator-graph-track-160) and [rāga references](./api-contract.md#raga-reference-reads)
 - [API request examples](./api-examples.md)
 - [Auth & OTP – Canonical](./auth-otp.md)
 - [Client integration guide](./integration-spec.md)

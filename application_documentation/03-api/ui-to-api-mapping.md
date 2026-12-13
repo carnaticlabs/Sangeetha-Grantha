@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.4.0 |
-| **Last Updated** | 2026-11-13 |
+| **Version** | 1.5.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -34,6 +34,9 @@ This map connects implemented user journeys to route families. It is not a subst
 | Console curator issues | `/v1/admin/curator` | Section issues and raga-resolution queue |
 | Console quality | `/v1/admin/sourcing/quality`, dedicated `/v1/admin/quality` routes | Some sourcing responses are placeholders; dedicated audits are distinct |
 | Console Mobile Preview | `/v1/admin/preview/catalogue/*`, `/preview/mobile/*`, `POST /preview/search/{hybrid,semantic}`, `GET /preview/krithis/{id}/index-status` | Admin-only, read-only; see [Mobile Preview](../05-frontend/admin-web/mobile-preview.md) |
+| Console rāga wheel, table and review lists | `GET /v1/ragas` | One shared query. Select positions and search in the browser. Refresh after a successful reference edit. |
+| Sangati graph and tag repertoire | `GET /v1/admin/sangati/search`, `/neighbourhood/{id}`, `/path` under the same prefix | The tag dialog opens the tag’s published neighbourhood. |
+| Published deity review | Under `/v1/admin/sangati`, GET `/queue` and `/works/{id}`, POST `/works/{id}/decisions` | The published metadata form links to review and omits the deity from ordinary saves. |
 | Console reference management | `/v1/admin/composers`, `/ragas`, `/talas`, `/deities`, `/temples`, `/tags` | Per-entity contracts |
 
 UI routes and API routes are different namespaces. The [console screen guide](../05-frontend/admin-web/ui-specs.md) documents redirects from older review/extraction/voting list pages. [App.tsx](../../modules/frontend/sangita-admin-web/src/App.tsx) and [Routing.kt](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/plugins/Routing.kt) are the executable maps.

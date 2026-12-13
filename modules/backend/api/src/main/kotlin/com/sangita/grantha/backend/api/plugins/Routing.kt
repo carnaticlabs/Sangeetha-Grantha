@@ -1,5 +1,6 @@
 package com.sangita.grantha.backend.api.plugins
 
+import com.sangita.grantha.backend.api.routes.sangatiRoutes
 import com.sangita.grantha.backend.api.routes.catalogueRoutes
 import com.sangita.grantha.backend.api.routes.previewSearchRoutes
 import com.sangita.grantha.backend.api.routes.rasikaCatalogueRoutes
@@ -54,6 +55,7 @@ import com.sangita.grantha.backend.api.support.Roles
 import org.koin.ktor.ext.inject
 
 fun Application.configureRouting() {
+    val sangati by inject<com.sangita.grantha.backend.api.services.SangatiService>()
     val krithiService by inject<IKrithiService>()
     val catalogueService by inject<CatalogueService>()
     val notationService by inject<KrithiNotationService>()
@@ -100,6 +102,7 @@ fun Application.configureRouting() {
             // the only role the reference seed defines (R__seed_01) and the one `bootstrap-admin`
             // assigns; finer tiers (viewer/curator) need a role taxonomy decision — TRACK-119.
             requireRole(Roles.ADMIN) {
+                sangatiRoutes(sangati)
                 adminKrithiRoutes(krithiService, transliterationService)
                 adminNotationRoutes(notationService)
                 importRoutes(importService, lyricPersistence, dal)

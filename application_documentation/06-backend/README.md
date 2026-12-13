@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.2.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.3.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Navigation |
 
@@ -15,7 +15,7 @@ Read [System architecture](../02-architecture/backend-system-design.md), [API co
 ## In this section
 
 - [Exposed 1.0.0 Features Testing](./exposed-rc4-features-testing.md)
-- [Mutation Handlers](./mutation-handlers.md)
+- [Mutation handlers](./mutation-handlers.md), including [published deity decisions](./mutation-handlers.md#published-deity-decisions)
 - [Query Optimization Evaluation: Krithi UPDATE Operations](./query-optimization-evaluation.md)
 - [Sangita Grantha Security Requirements](./security-requirements.md)
 - [Steel Thread Implementation](./steel-thread-implementation.md)

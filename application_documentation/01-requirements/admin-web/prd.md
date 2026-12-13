@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 2.3.0 |
-| **Last Updated** | 2026-11-13 |
+| **Version** | 2.4.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -30,7 +30,8 @@ These are workflow personas. Current backend authorization uses `grp_sangita_adm
 | Dashboard | Catalogue statistics and editorial activity | Deployment data determines displayed counts |
 | Composition search | Lexical browsing plus hybrid/semantic retrieval; composer/raga filters | Vector modes need index/profile configuration; language filter is lexical |
 | Composition editor | Metadata, structure, lyrics, notation, tags, audit | Not every prospective validation/UI affordance is implemented |
-| Reference data | Composers, ragas, talas, deities, temples; raga hierarchy and identity rules | Ambiguous raga names need controlled resolution |
+| Sangati | Follow published relationships and citation history, propose a deity and review a link change | A confirmed link change affects published data immediately |
+| Reference data | Composers, ragas, talas, deities, temples; rāga wheel, table, unplaced records and conflicts | Ambiguous raga names need controlled resolution |
 | Imports | Source requests, imported records, review and reingest | Extraction success is not publication |
 | Bulk import | CSV manifests, batch/task/event monitoring, controls, review/finalize/export | Large-scale campaigns require operational verification |
 | Curator review | Review workflow, section issues, raga-resolution queue | Scholarly decisions remain human responsibilities |
@@ -45,7 +46,7 @@ The [feature map](../features/README.md) is the cross-product status reference.
 
 ### Composition and structure
 
-Editors must be able to identify the composition, maintain its composer/tala/deity/temple/language fields, preserve ordered raga membership, and choose an evidence-supported musical form. `UNESTABLISHED` is valid when classification remains unknown.
+Editors must be able to maintain the composer, tāla, temple and language, preserve ordered rāga membership and choose an evidence-supported musical form. They can edit the deity on a draft. For published works, deity changes go through [Sangati](../../05-frontend/admin-web/sangati.md). `UNESTABLISHED` is valid when classification remains unknown.
 
 Structure editing must preserve source labels, meaningful section ordering, Samashti Charanam/Madhyama Kala distinctions, and justified Ragamalika section associations. Do not force every source into a Pallavi–Anupallavi–Charanam template. The [domain model](../domain-model.md) supplies the musical correctness rules.
 
@@ -113,6 +114,8 @@ Versions belong in [Current Versions](../../00-meta/current-versions.md). [ADR-0
 | Raga resolution | Correct identity/alias, queue transition, source attribution, collision handling |
 | Search | Known title, thematic passage, no matches, missing profile, provider failure, anonymous/admin visibility |
 | Sourcing | Run/task detail agrees with backend state; failed and incomplete cases remain actionable |
+| Sangati | A proposal preserves the public link. A stale decision requires fresh review. The latest eligible link decision can be reversed with a reason. |
+| [Rāga wheel](../../05-frontend/admin-web/raga-wheel.md) | Switching schemes preserves the selected position and family. A disputed position never chooses a parent arbitrarily. A saved child follows its refreshed ID. |
 | Mobile Preview | Preview matches the app for the same krithi; unpublished krithis are flagged; a stale index is reported after an edit; preview routes are admin-only (mounted under the admin role check) and write no audit rows |
 | UI integrity | Typecheck, component tests, build, and browser journeys across changed flows |
 

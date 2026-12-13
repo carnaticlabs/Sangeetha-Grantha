@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 2.1.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 2.2.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -67,6 +67,10 @@ An empty `items` array can be a successful first run. Flyway loads reference dat
 `make bootstrap-admin` requires `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the invoking environment. It creates or updates the account, hashes the password with argon2id, and assigns the admin role.
 
 The current console login uses an **admin token and existing email** to obtain a JWT. It does not use the provisioned password as an interactive login credential. Follow the [authentication reference](../00-meta/quick-reference-auth.md), including refresh and role behavior.
+
+### Check the curator views
+
+Open **Reference Data → Ragas** and select a number in the [wheel](../05-frontend/admin-web/raga-wheel.md). This uses reference data even when there are no compositions. To explore [Sangati](../05-frontend/admin-web/sangati.md), sign in as an active administrator and use a database with published works. Check `make migrate-status` for V71 if the graph fails to load. A queue with no open gaps can be empty even when published works exist.
 
 ## 4. Run services individually
 

@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.0.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.1.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Navigation |
 
@@ -14,7 +14,7 @@ Read the main PRD for product scope and the client PRDs for the two experiences.
 
 ## In this section
 
-- [Admin Web](./admin-web/README.md)
+- [Curator Console](./admin-web/README.md) covers published deity review and rāga exploration
 - [Sangita Grantha Domain Model Overview](./domain-model.md)
 - [Feature map](./features/README.md)
 - [Sangita Grantha Glossary](./glossary.md)

@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.4.0 |
-| **Last Updated** | 2026-10-25 |
+| **Version** | 1.5.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -184,6 +184,7 @@ The following route families are mounted in the authenticated admin group. Reque
 | `/v1/admin/sourcing` | Sources, extractions, evidence, voting, variants, quality | [SourcingRoutes](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/routes/SourcingRoutes.kt) |
 | `/v1/admin/curator` | Statistics, section issues, raga-resolution queue | [CuratorRoutes](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/routes/CuratorRoutes.kt) |
 | `/v1/admin/quality` | Structural audits, remediation preview/execute, extraction processing | [RemediationRoutes](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/routes/RemediationRoutes.kt) |
+| `/v1/admin/sangati` | Published graph, review queue, evidence, decisions | [SangatiRoutes](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/routes/SangatiRoutes.kt) |
 | Reference entities | Composer/raga/tala/deity/temple/tag administration | [ReferenceDataRoutes](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/routes/ReferenceDataRoutes.kt) |
 | Users and roles | Account and role administration | [UserManagementRoutes](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/routes/UserManagementRoutes.kt) |
 | Audit | Audit queries | [AuditRoutes](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/routes/AuditRoutes.kt) |
@@ -191,6 +192,31 @@ The following route families are mounted in the authenticated admin group. Reque
 Admin import review is `POST /v1/admin/imports/{id}/review`; reingestion is `POST /v1/admin/imports/{id}/reingest`. `POST /v1/admin/imports/{id}/unmap` (body `{"reason": "..."}`, audited) detaches a mapped import from its krithi and returns it to `PENDING`; a following `review` with `"forceNew": true` skips the title dedup and creates a krithi of its own (TRACK-149 collision split). Unmap refuses a sole witness, an unmapped import, or a krithi whose lyric variants came from that import. Older `/imports/krithis/{id}/map` and `/reject` sketches are not the mounted contract.
 
 Some sourcing quality coverage/audit endpoints return placeholder structures. An HTTP success from those routes is not proof of a completed quality scan; use the implemented quality audit routes and diagnostic checks described in [Quality](../07-quality/README.md).
+
+## Raga reference reads
+
+The console uses `GET /v1/ragas` for the full reference list. The public `/v2/catalogue/ragas` directory has a different response and purpose. The [wheel](../05-frontend/admin-web/raga-wheel.md) reads `id`, `name`, `nameNormalized`, `melakartaNumber`, `parentRagaId`, `arohanam` and `avarohanam`. It computes counts and searches locally. No comparison names are written to the API.
+
+Create with `POST /v1/admin/ragas`. Update or delete by ID with `PUT` or `DELETE /v1/admin/ragas/{id}`. Null parent and number fields leave those assignments unchanged on update. The form blocks clearing an existing assignment or supplying a parent and a number together.
+
+## Sangati curator graph (TRACK-160)
+
+All paths below are relative to `/v1/admin/sangati`. Send a Bearer JWT with the admin role. Sangati also checks current admin membership and account activity. Only published works participate. Pages start at zero.
+
+| Method and path | Result |
+|---|---|
+| GET /queue | Up to 20 distinct works with pool counts before status and outcome filtering. Accepts q, page, status, outcome, composer, raga, place and evidence. |
+| GET /search | Up to 20 typed nodes per page by q and optional kind, including cycle, tag and keyword. Work hits include matchedBy when connected via a matching term. |
+| GET /neighbourhood/{id} | Focus and up to nine ordered, labelled edges per page. Work responses also expose all semantic neighbours in semantics. |
+| GET /path | Shortest recorded route between from and to UUIDs. The limited flag distinguishes a 25,000-edge traversal cutoff from a disconnected pair. |
+| GET /works/{id} | Work, opaque version, script-specific anchors, canonical deities and decision history. |
+| POST /works/{id}/decisions | Returns decision ID. Send the version just read, unique requestId, action, reason and relevant target, clue, reverses or citation fields. Reuse the identical body for a retry. A 409 requires fresh review. |
+
+For a published work, omit `deityId` from general editor updates. Supplying a different non-null ID there raises a conflict. Use a decision with the current version and a canonical UUID for `requestId`. The reason must contain 1–2,000 characters and cannot be blank. A citation requires a work-owned anchor, a locator of up to 500 characters and an excerpt of up to 2,000 characters.
+
+Verification requires a complete citation. The server checks work ownership and requires an exact substring for lyric excerpts. Source interpretation is the curator's responsibility. See the [curator guide](../05-frontend/admin-web/sangati.md).
+
+Work records include an optional `tala`. Graph nodes carry the musical form for works. Neighbourhood edges to a work include `music` for its tāla and ordered rāgas, excluding the focus node. These are second-hop links through that work. Path steps remain direct catalogue edges. A proposal may include a complete citation without changing link status. Clear and reverse commands reject citations.
 
 ## Contract changes
 

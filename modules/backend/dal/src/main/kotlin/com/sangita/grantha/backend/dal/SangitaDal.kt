@@ -35,6 +35,8 @@ import com.sangita.grantha.backend.dal.repositories.UserRepository
 //import com.sangita.grantha.backend.dal.repositories.UserRoleRepository
 
 interface SangitaDal {
+    val sangatiGraph: com.sangita.grantha.backend.dal.repositories.SangatiGraphRepository
+    val sangatiDecisions: com.sangita.grantha.backend.dal.repositories.SangatiDecisionRepository
     val users: UserRepository
 //    val roles: RoleRepository
 //    val userRoles: UserRoleRepository
@@ -91,6 +93,7 @@ class SangitaDalImpl : SangitaDal {
     override val temples = TempleRepository()
     override val imports = ImportRepository()
     override val auditLogs = AuditLogRepository()
+    override val sangatiGraph = com.sangita.grantha.backend.dal.repositories.SangatiGraphRepository()
     override val bulkImport = BulkImportRepository()
     override val bulkImportTasks = BulkImportTaskRepository()
     override val bulkImportEvents = BulkImportEventRepository()
@@ -110,4 +113,5 @@ class SangitaDalImpl : SangitaDal {
     override val variantMatch = VariantMatchRepository()
     // TRACK-117 / ADR-014: versioned canon + provenance
     override val revisions = RevisionRepository(sourceEvidence)
+    override val sangatiDecisions = com.sangita.grantha.backend.dal.repositories.SangatiDecisionRepository(sangatiGraph, auditLogs, revisions)
 }

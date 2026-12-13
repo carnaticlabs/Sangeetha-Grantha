@@ -37,6 +37,7 @@ import org.koin.dsl.module
 
 fun appModule(env: ApiEnvironment, metricsRegistry: PrometheusMeterRegistry) = module {
     single { env }
+    single { com.sangita.grantha.backend.api.services.SangatiService(get()) }
     single { JwtConfig.fromEnvironment(env) }
     single {
         GeminiApiClient(

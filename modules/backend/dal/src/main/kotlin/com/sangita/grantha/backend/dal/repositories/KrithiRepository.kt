@@ -172,6 +172,11 @@ class KrithiRepository {
         val now = OffsetDateTime.now(ZoneOffset.UTC)
         val javaId = params.id.toJavaUuid()
 
+        if (params.deityId != null) {
+            val row = KrithisTable.selectAll().where { KrithisTable.id eq javaId }.forUpdate().singleOrNull()
+            if (row != null && row[KrithisTable.workflowState] == WorkflowState.PUBLISHED &&
+                row[KrithisTable.deityId] != params.deityId) throw SangatiConflict()
+        }
         val updatedKrithi = KrithisTable
             .updateReturning(
                 where = { KrithisTable.id eq javaId }

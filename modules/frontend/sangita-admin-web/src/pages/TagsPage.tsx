@@ -3,6 +3,7 @@ import { getAllTags, createTag, updateTag, deleteTag } from '../api/client';
 import { Tag } from '../types';
 import { formatTagCategory, TAG_CATEGORY_LABELS } from '../utils/enums';
 import { useToast } from '../components/Toast';
+import { TagWorksDialog } from '../components/TagWorksDialog';
 
 const TAG_CATEGORIES = Object.keys(TAG_CATEGORY_LABELS);
 
@@ -12,6 +13,7 @@ const TagsPage: React.FC = () => {
     const [tags, setTags] = useState<Tag[]>([]);
     const [loading, setLoading] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
+    const [selectedTag, setSelectedTag] = useState<Tag | null>(null);
     const [editingTag, setEditingTag] = useState<Tag | null>(null);
     const [isCreating, setIsCreating] = useState(false);
     const [formData, setFormData] = useState({
@@ -229,6 +231,8 @@ const TagsPage: React.FC = () => {
                 </div>
             )}
 
+            {selectedTag && <TagWorksDialog tag={selectedTag} onClose={() => setSelectedTag(null)} />}
+
             {/* Tags List */}
             <div className="bg-surface-light border border-border-light rounded-xl shadow-sm flex flex-col overflow-hidden">
                 {/* Search */}
@@ -270,7 +274,10 @@ const TagsPage: React.FC = () => {
                             ) : filteredTags.map((tag) => (
                                 <tr key={tag.id} className="hover:bg-slate-50 transition-colors">
                                     <td className="px-6 py-4">
-                                        <span className="font-medium text-ink-900 text-sm">{tag.displayNameEn || tag.displayName}</span>
+                                        <button type="button" aria-haspopup="dialog" onClick={() => setSelectedTag(tag)}
+                                            className="cursor-pointer text-left font-medium text-accent text-sm underline underline-offset-4 decoration-accent/40 hover:decoration-accent">
+                                            {tag.displayNameEn || tag.displayName}
+                                        </button>
                                     </td>
                                     <td className="px-6 py-4">
                                         <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-primary-light text-primary">

@@ -89,7 +89,7 @@ export const buildKrithiPayload = (krithi: Partial<KrithiDetail>) => {
     if (krithi.ragas && krithi.ragas.length > 0) {
         payload.ragaIds = krithi.ragas.map((r) => r.id);
     }
-    if (krithi.deity?.id) payload.deityId = krithi.deity.id;
+    if (krithi.status !== "PUBLISHED" && krithi.deity?.id) payload.deityId = krithi.deity.id;
     if (krithi.temple?.id) payload.templeId = krithi.temple.id;
     if (krithi.musicalForm) {
         // Ensure enum value is uppercase
