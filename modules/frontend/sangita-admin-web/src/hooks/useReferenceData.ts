@@ -1,8 +1,8 @@
+import { useRagas } from './useRagas';
 import { useCallback, useMemo } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
     getComposers,
-    getRagas,
     getTalas,
     getDeities,
     getTemples,
@@ -22,11 +22,7 @@ export const useReferenceData = (): ReferenceDataState => {
         staleTime
     });
 
-    const ragasQuery = useQuery({
-        queryKey: ['ragas'],
-        queryFn: getRagas,
-        staleTime
-    });
+    const ragasQuery = useRagas();
 
     const talasQuery = useQuery({
         queryKey: ['talas'],

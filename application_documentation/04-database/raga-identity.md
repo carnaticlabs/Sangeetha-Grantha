@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.0.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.1.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -47,6 +47,12 @@ Do not turn a fuzzy score into an identity assertion. Preserve separate-scale no
 Admin reference data offers a melakarta/janya tree. Public raga directories expose aliases that matched the query and counts for compositions visible under the chosen catalogue version. Entity pages can display parent, scales, aliases, and nomenclature links when that information is stored.
 
 Composition raga membership is an ordered relation in `krithi_ragas`. Ragamalika must retain the full sequence; setting only `primary_raga_id` loses that information.
+
+### Family placement
+
+The [rāga explorer](../05-frontend/admin-web/raga-wheel.md) accepts one unparented claimant per integer position 1–72. A direct janya has no number and links to that parent’s exact ID. A row with neither value is unplaced. Invalid or duplicate claims, broken links, self-links and links to a non-parent require review. This list is derived from the catalogue and is separate from the import resolution queue.
+
+Matching a historical name or a scale does not authorize an alias, merge or parent reassignment. The [comparison dataset](../../modules/frontend/sangita-admin-web/src/data/melaComparison.ts) is versioned with the console.
 
 ## Checks
 
