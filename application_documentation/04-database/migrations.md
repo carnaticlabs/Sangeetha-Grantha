@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 3.6.0 |
-| **Last Updated** | 2026-11-13 |
+| **Version** | 3.7.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -21,7 +21,7 @@ Files live in [database/migrations](../../database/migrations). Flyway executes 
 
 ## 2. Current schema landmarks
 
-At this documentation review, the directory contains `V01`–`V70` and fourteen repeatable reference seeds. Inspect the directory before assigning a new number.
+At this documentation review, the directory contains `V01`–`V71` and fourteen repeatable reference seeds. Inspect the directory before assigning a new number.
 
 | Migration | Responsibility |
 |:---|:---|
@@ -38,8 +38,11 @@ At this documentation review, the directory contains `V01`–`V70` and fourteen 
 | V67 | Search-document anchor constraints |
 | [V68](../../database/migrations/V68__temple_google_place_review.sql) | Reviewed Google place-id columns on `temples` (TRACK-154) |
 | V69–V70 | Saraswati temple corrected to Basara; Poornalalita merged into Poornalalitha (TRACK-149) |
+| [V71](../../database/migrations/V71__sangati_deity_reviews.sql) | Sangati adds decision and evidence history, anchor and review views, and a deity revision trigger |
 
 Earlier TRACK-133 corpus-fix files also used numbers V58–V62 and were retired in TRACK-139. They are different files from the current V58–V60 schema migrations. Identify history by full filename/description/checksum before making any recovery decision. TRACK-139 later retired `V46__delete_incomplete_devanagari_amba_nilayatakshi.sql` the same way (file delete plus the matching history row keyed on version *and* description).
+
+The [rāga wheel](../05-frontend/admin-web/raga-wheel.md) reads existing catalogue rows and ships comparison names with the console. It requires no new seed.
 
 ## 3. Migration workflow
 

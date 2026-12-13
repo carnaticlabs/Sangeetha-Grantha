@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.3.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.4.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -77,6 +77,17 @@ Authorization: Bearer <token>
 ```
 
 Refresh through `POST /v1/auth/refresh` with a valid Bearer JWT. Role claims are loaded from storage. Do not request roles in the token-exchange body; see [authentication](../00-meta/quick-reference-auth.md).
+
+## Explore catalogue relationships
+
+Read the complete reference list with `GET /v1/ragas`. The console does the family lookup locally. For graph search, use an active administrator’s token and a published catalogue.
+
+```http
+GET /v1/admin/sangati/search?q=Balahamsa&page=0
+Authorization: Bearer <token>
+```
+
+Choose the matching node by kind and ID. Use `GET /v1/admin/sangati/neighbourhood/{id}?page=0` to inspect its links. For a work node, `GET /v1/admin/sangati/works/{id}` returns the evidence and version needed for review. Both reads require the same authorization. See the [decision contract](./api-contract.md#sangati-curator-graph-track-160) before submitting changes.
 
 ## Mutations
 

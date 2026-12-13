@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 2.5.0 |
-| **Last Updated** | 2026-11-13 |
+| **Version** | 2.6.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -25,12 +25,13 @@ The backend enforces the admin role. A visible screen or navigation link does no
 | Dashboard | `/` | Inspect headline catalogue and review statistics |
 | Compositions | `/krithis` | Browse/filter and choose Lexical, Hybrid, or Semantic search |
 | Composition editor | `/krithis/new`, `/krithis/:id` | Edit metadata, structure, lyrics, notation, tags, and inspect audit history |
-| Reference data | `/reference` | Manage reference entities and inspect raga hierarchy |
+| [Sangati](./sangati.md) | `/sangati` | Explore published associations, trace paths and review deity evidence |
+| Reference data | `/reference` | Manage reference entities. Ragas opens the [wheel](./raga-wheel.md) with Table, Unplaced and Needs review alongside it. |
 | Imports | `/imports` | Request source scraping and inspect imported records |
 | Bulk import | `/bulk-import` | Upload manifests, monitor batches, control processing, export reports |
 | Curator review | `/curator-review` | Review incoming content, section issues, and unresolved raga identities |
 | Mobile Preview | `/mobile-preview` | Read-only replica of Rasika in a phone frame: Home, Explore, Browse, reader, ragas, composers, collections and kshetras, plus search with match reasons. Also a **Mobile Preview** tab in the composition editor. Admin-only; writes nothing ([guide](./mobile-preview.md)) |
-| Tags | `/tags` | Maintain the controlled tag catalogue |
+| Tags | `/tags` | Maintain tags, select a name to see its published repertoire and open Sangati |
 | Users, Roles | `/users`, `/roles` | Placeholder pages; see Implementation boundaries |
 | Sourcing overview | `/admin/sourcing` | Inspect source and extraction activity |
 | Sources and processing | `/admin/sourcing/sources` | Manage sources and monitor extraction requests |
@@ -38,6 +39,10 @@ The backend enforces the admin role. A visible screen or navigation link does no
 | Quality | `/admin/sourcing/quality` | Inspect implemented quality summaries and distributions |
 
 Source and extraction detail routes remain available beneath the sourcing workspace. The old `/bulk-import/review`, sourcing `/extractions`, and `/voting` list routes redirect to the consolidated screens. The source of truth for route names is [App.tsx](../../../modules/frontend/sangita-admin-web/src/App.tsx).
+
+## Choose the right view
+
+To find the parent and scales of Bālahamsa, open **Reference Data → Ragas** and search for `Balahamsa`. To find published compositions that use the rāga, search for it in **Sangati → Explore graph**. Choose **Trace a path** to see how a work connects the rāga to a composer. The wheel can include rāgas with no published works.
 
 ## Find a composition
 
@@ -49,7 +54,7 @@ Hybrid is the initial mode in the current list. It needs a populated compatible 
 
 The editor separates metadata, composition structure, lyric variants, notation, tags, and audit information. Choose the composition's musical form from evidence; `UNESTABLISHED` is valid when the classification is unknown.
 
-- **Metadata:** maintain composer, ordered raga associations, tala, deity, temple, language, and editorial fields.
+- **Metadata:** maintain composer, ordered rāgas, tāla, temple, language and editorial fields. Edit a draft’s deity here. For a published work choose **Review deity in Sangati**. The field is read-only in the editor.
 - **Structure:** preserve the source's section order and meaningful labels. A missing Anupallavi is not automatically an extraction error.
 - **Lyrics:** select the intended language/script/source variant. Verify every saved section belongs to the intended composition and variant.
 - **Notation:** keep swara/jathi rows separate from lyric text, with the intended section and tala context.
@@ -92,7 +97,7 @@ Two consequences are worth knowing when adding UI. `--color-white` is a *surface
 
 ## Implementation boundaries
 
-User and role pages (`/users`, `/roles`) remain placeholders even though backend management endpoints exist. Mobile Preview shows what Rasika would show; it does not publish, edit or reindex anything. Settings is not a completed console preferences experience. OAuth/OTP, graph exploration, public read-only web, and media experiences are planned separately. Backend validation/transliteration operations are not a promise of automatic scholarly verification.
+User and role pages (`/users`, `/roles`) remain placeholders even though backend management endpoints exist. Mobile Preview shows what Rasika would show; it does not publish, edit or reindex anything. Settings is not a completed console preferences experience. OAuth/OTP, public read-only web, and media experiences are planned separately. Backend validation/transliteration operations are not a promise of automatic scholarly verification.
 
 ## Frontend implementation
 

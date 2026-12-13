@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.1.0 |
-| **Last Updated** | 2026-11-13 |
+| **Version** | 1.2.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Navigation |
 
@@ -14,7 +14,7 @@ The [admin PRD](./prd.md) defines curation and ingestion outcomes. For current s
 
 ## In this section
 
-- [Curator Console — product requirements](./prd.md), including the Mobile Preview requirement
+- [Curator Console — product requirements](./prd.md), including Mobile Preview, [Sangati](../../05-frontend/admin-web/sangati.md) and [rāga families](../../05-frontend/admin-web/raga-wheel.md)
 
 ---
 

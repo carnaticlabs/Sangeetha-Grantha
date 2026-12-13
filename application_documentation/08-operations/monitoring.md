@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.2.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.3.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -30,6 +30,9 @@ Sources: [HealthRoutes](../../modules/backend/api/src/main/kotlin/com/sangita/gr
 
 | Area | Correlate |
 |:---|:---|
+| Sangati access or conflict | For 403 check active membership and role. For 409 compare the work version and request ID with the [decision contract](../03-api/api-contract.md#sangati-curator-graph-track-160). |
+| Missing graph results | Check publication, page and filters, the path traversal limit and [index freshness](../03-api/search.md) for keyword nodes. Check V71 with `make migrate-status` if review views are missing. |
+| Unexpected rāga totals | Inspect `GET /v1/ragas`, then compare distinct IDs against the four [placement groups](../04-database/raga-identity.md#family-placement). Retry a failed refresh before resubmitting any edit. |
 | HTTP failure | Request path/status, caller role, backend exception, request/interaction identifiers when present |
 | Import backlog | Batch, job/task attempts, extraction ID/status, worker logs, result processor logs |
 | Incorrect lyrics | Source artifact, payload, variant/section IDs, accepted revision and current reader |

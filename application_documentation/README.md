@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 2.3.0 |
-| **Last Updated** | 2026-11-13 |
+| **Version** | 2.4.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Navigation |
 
@@ -21,6 +21,8 @@ Use this library to understand the product, run it locally, curate source materi
 | Use or improve Rasika | [Mobile PRD](./01-requirements/mobile/prd.md), [mobile implementation](./05-frontend/mobile/README.md) |
 | Curate compositions and imports | [Curator Console](./05-frontend/admin-web/ui-specs.md), [admin PRD](./01-requirements/admin-web/prd.md) |
 | Understand semantic & musicological search | [Search modes and API](./03-api/search.md), [Track 145 implementation](./10-implementations/track-145-dikshitar-kshetra-musicological-metadata.md) |
+| Trace a connection or review a published deity attribution | [Sangati](./05-frontend/admin-web/sangati.md) |
+| Find a rāga family or compare traditions | [Rāga wheel](./05-frontend/admin-web/raga-wheel.md) |
 | See how an edit will look in Rasika | [Mobile Preview](./05-frontend/admin-web/mobile-preview.md) |
 | Build or refresh embeddings | [Embedding pipeline](./09-ai/embeddings.md) |
 | Integrate a client | [API contract](./03-api/api-contract.md), [examples](./03-api/api-examples.md) |

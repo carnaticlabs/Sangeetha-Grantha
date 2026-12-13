@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.5.0 |
-| **Last Updated** | 2026-11-02 |
+| **Version** | 1.6.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -99,7 +99,8 @@ High-level relationships between core entities:
   - `primaryRagaId` for the main raga (non-ragamalika).
   - `KrithiRaga` rows for ragamalika and richer raga mapping.
 - `Krithi` → `Tala`: optional `talaId`.
-- `Krithi` → `Deity` / `Temple`: optional associations.
+- `Krithi` → `Deity` / `Temple`: optional associations. A temple’s primary deity is a research lead. The work’s own `deityId` determines its recorded dedication. [Sangati](../04-database/schema.md#sangati-track-160-v71) keeps a decision, its citation and the current verification status distinct.
+- `Raga.parentRagaId` identifies a direct catalogue parent. [Tradition comparisons](../05-frontend/admin-web/raga-wheel.md) use scheme and position as a reference key only. A missing assignment leaves membership unknown.
 
 ## 4.2 Lyric Variants & Sections
 

@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.4.0 |
-| **Last Updated** | 2026-11-13 |
+| **Version** | 1.5.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Navigation |
 
@@ -10,7 +10,7 @@
 
 ---
 
-This is the current capability map for Sangeetha Grantha, reviewed against the conductor registry and repository on 2026-11-13. Use it to distinguish working behavior, operational prerequisites, and planned experiences. Track reports record past verification; they do not establish the state of a running deployment.
+This is the current capability map for Sangeetha Grantha, reviewed against the conductor registry and repository on 2026-12-13. Use it to distinguish working behavior, operational prerequisites, and planned experiences. Track reports record past verification; they do not establish the state of a running deployment.
 
 ## Listener and student experience
 
@@ -39,7 +39,9 @@ Read the [mobile requirements](../mobile/README.md), [Rasika UI guide](../../05-
 | Sourcing workspace | Sources/extractions, evidence/verification, quality summary screens | Coverage and audit-summary endpoints include placeholder responses |
 | Curator review | Section issues and raga-resolution actions | Corpus corrections should be verified after reingestion |
 | Mobile Preview | Read-only replica of Rasika inside the Curator Console, with search order, match reasons and a stale-index warning ([guide](../../05-frontend/admin-web/mobile-preview.md), TRACK-158) | Never edits data; searches that cost an embedding are re-run only on request |
-| Reference data | Composer/raga/tala/deity/temple management; raga tree, aliases, identity rules | Ambiguous names are reviewed; similarity does not establish raga identity |
+| [Sangati](../../05-frontend/admin-web/sangati.md) (TRACK-160) | Published graph and list, shortest paths, tag repertoire, citations and reversible deity decisions | Active admins only. Clues and proposals do not verify a link. |
+| [Rāga explorer](../../05-frontend/admin-web/raga-wheel.md) (TRACK-161) | Wheel, Table, Unplaced and Needs review share catalogue search and editor state | Comparison names are provisional. Historical family membership requires separate evidence. |
+| Reference data | Composer, rāga, tāla, deity and temple management, aliases and identity rules | Review ambiguous names before resolving identity |
 | Authentication | Admin-token exchange for JWT, stored role checks, JWT refresh; argon2id provisioning | Password provisioning is not an interactive password login; OAuth/OTP is deferred |
 
 Read the [curator guide](../../05-frontend/admin-web/ui-specs.md), [bulk-import guide](./bulk-import/README.md), and [authentication reference](../../00-meta/quick-reference-auth.md).
@@ -70,7 +72,7 @@ The documents below explain feature design or earlier implementation work. Check
 - [Tyagaraja classification master](./tyagaraja-classification-master.md) (Implemented: [TRACK-147](../../10-implementations/track-147-tyagaraja-musicological-classification.md))
 - [Content ingestion requirements](./intelligent-content-ingestion.md), [generic extraction history](./generic-scraping.md)
 - [Database optimization](./database-layer-optimization.md), [development environment](./cross-platform-development-environment-standardisation.md)
-- [Graph Explorer proposal](./graph-explorer.md), [global architecture proposal](./global-scale-architecture.md), [GCP strategy](./gcp-implementation-strategy.md)
+- [Earlier Graph Explorer proposal](./graph-explorer.md), [global architecture proposal](./global-scale-architecture.md), [GCP strategy](./gcp-implementation-strategy.md)
 - [Documentation integrity](./documentation-integrity-update.md), [commit workflow](./commit-guardrails-workflow.md)
 
 The [product requirements](../product-requirements-document.md) describe intended outcomes. The [Conductor registry](../../../conductor/tracks.md) owns task status. The [documentation index](../../README.md) provides the complete reading map.

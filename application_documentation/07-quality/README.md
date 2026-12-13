@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.3.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.4.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Navigation |
 
@@ -41,6 +41,18 @@ Choose checks by the behavior changed. Compilation, isolated scenario tests, liv
 - **Rasika:** submitted query, filters, entity pages, paging recovery, source switch, bookmark restart, large text, reduced motion.
 
 Use [post-import acceptance](./qa/test-plan.md), [E2E testing](./qa/e2e-testing.md), and [mobile verification](../05-frontend/mobile/README.md).
+
+## Curator exploration
+
+Run `make test-frontend` from the root. For the [rāga explorer](../10-implementations/track-161-raga-wheel.md), start the console on port 5001 and run the following from `modules/frontend/sangita-admin-web` with Playwright Chromium installed.
+
+```bash
+bunx --no-install playwright test --config=e2e/raga-wheel.config.ts
+```
+
+Set `PLAYWRIGHT_CHANNEL=chrome` to use installed Chrome or `FRONTEND_URL` for a different console URL. This [configuration](../../modules/frontend/sangita-admin-web/e2e/raga-wheel.config.ts) bypasses the shared import setup. The tests intercept API calls. Check pointer and keyboard selection, dark phone layout, retry, child 21, reassignment and deletion. For a live read-only check, compare counts against the current database and confirm that switching spokes does not fetch the catalogue again.
+
+For [Sangati](../10-implementations/track-160-sangati.md), use `make test` and `make test-integration` for authorization, decision replay, stale evidence, reversal and rollback. These suites overlap. The [two-tab Playwright scenario](../../modules/frontend/sangita-admin-web/e2e/tests/sangati.spec.ts) simulates decisions. Database assertions belong in disposable PostgreSQL tests.
 
 ## Read evidence correctly
 

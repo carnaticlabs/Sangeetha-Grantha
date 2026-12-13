@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.2.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.3.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -33,6 +33,10 @@ The browser [API client](../../modules/frontend/sangita-admin-web/src/api/client
 Token exchange uses an admin token and existing identity; subsequent protected requests send a Bearer JWT. The backend reloads roles on refresh and requires the current admin role. Do not infer privileges from visible UI controls.
 
 Lexical and vector result models differ. Catalogue pagination fields are not a universal envelope for all admin lists. Hybrid/semantic responses return ranked items and `totalMatches`, not a paginated catalogue total.
+
+The [Sangati client](../../modules/frontend/sangita-admin-web/src/api/sangati.ts) uses the protected `/v1/admin/sangati` family. Keep the work version with the draft. Retry an ambiguous submission with the identical request and request ID. After a conflict, reload and review the new evidence before submitting a fresh decision.
+
+The [rāga query](../../modules/frontend/sangita-admin-web/src/hooks/useRagas.ts) shares the `['ragas']` key across console screens. A failed refresh after a successful save should retry the read only. Keep the record ID separate from its numbered position so reassignments can be followed.
 
 ## Cross-client consistency
 

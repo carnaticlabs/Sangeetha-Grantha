@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.0.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.1.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 
 # Complete documentation catalog
@@ -44,6 +44,12 @@ Every Markdown page in the application documentation is listed here by area. **C
 
 | Document | Reading context |
 |:---|:---|
+| [Tyagaraja classification master](../01-requirements/features/tyagaraja-classification-master.md) | Design reference |
+| [Syama Sastri corpus: source inventory and implementation analysis](../01-requirements/features/syama-sastri-corpus-analysis.md) | Design reference |
+| [Syama Sastri classification concordance](../01-requirements/features/syama-sastri-classification-master.md) | Design reference |
+| [Rasika kshetra exploration](../01-requirements/features/rasika-kshetra-exploration.md) | Design reference |
+| [Musicological classification master contract](../01-requirements/features/musicological-classification-contract.md) | Design reference |
+| [Feature: Dikshitar Kshetra & Musicological Metadata Enrichment](../01-requirements/features/dikshitar-kshetra-musicological-enrichment.md) | Design reference |
 | [Product and domain requirements](./../01-requirements/README.md) | Navigation |
 | [Curator Console requirements](./../01-requirements/admin-web/README.md) | Navigation |
 | [Curator Console — product requirements](./../01-requirements/admin-web/prd.md) | Current guide |
@@ -104,6 +110,7 @@ Every Markdown page in the application documentation is listed here by area. **C
 
 | Document | Reading context |
 |:---|:---|
+| [Listen in Rasika — Carnatic raga, swara and composition recognition](../02-architecture/carnatic-audio-recognition.md) | Design reference |
 | [Architecture](./../02-architecture/README.md) | Navigation |
 | [System architecture](./../02-architecture/backend-system-design.md) | Current guide |
 | [Architectural Proposal: Centralized Extraction Service (Python UEE)](./../02-architecture/decisions/005-centralized-extraction-service.md) | Decision record |
@@ -164,6 +171,9 @@ Every Markdown page in the application documentation is listed here by area. **C
 
 | Document | Reading context |
 |:---|:---|
+| [Sangati curator guide](../05-frontend/admin-web/sangati.md) | Current guide |
+| [Explore rāga families](../05-frontend/admin-web/raga-wheel.md) | Current guide |
+| [Mobile Preview](../05-frontend/admin-web/mobile-preview.md) | Current guide |
 | [Client applications](./../05-frontend/README.md) | Navigation |
 | [Curator Console](./../05-frontend/admin-web/README.md) | Navigation |
 | [Curator Console guide](./../05-frontend/admin-web/ui-specs.md) | Current guide |
@@ -186,6 +196,8 @@ Every Markdown page in the application documentation is listed here by area. **C
 
 | Document | Reading context |
 |:---|:---|
+| [TRACK-144 Handover & Operational Guide](../07-quality/track-144-handover.md) | Evidence record |
+| [TRACK-144 catalogue review and missing tāla resolution](../07-quality/track-144-data-review.md) | Evidence record |
 | [API Coverage Report](./../07-quality/API_Coverage_Report.md) | Evidence record |
 | [Quality and verification](./../07-quality/README.md) | Navigation |
 | [API Coverage Gap Implementation Plan](./../07-quality/api-coverage-implementation-plan.md) | Evidence record |
@@ -228,6 +240,7 @@ Every Markdown page in the application documentation is listed here by area. **C
 
 | Document | Reading context |
 |:---|:---|
+| [Macro embeddings runbook](../08-operations/runbooks/macro-embeddings-runbook.md) | Current guide |
 | [Operations](./../08-operations/README.md) | Navigation |
 | [Agent Workflows](./../08-operations/agent-workflows.md) | Design reference |
 | [Documentation checks](./../08-operations/cli-docs-command.md) | Current guide |
@@ -257,6 +270,15 @@ Every Markdown page in the application documentation is listed here by area. **C
 
 | Document | Reading context |
 |:---|:---|
+| [TRACK-148 / TRACK-149 re-index: before and after search](../10-implementations/track148-149-reindex-search-evidence.md) | Evidence record |
+| [TRACK-161 · Rāga wheel and tradition comparison](../10-implementations/track-161-raga-wheel.md) | Evidence record |
+| [TRACK-160 · Sangati graph and deity review](../10-implementations/track-160-sangati.md) | Evidence record |
+| [TRACK-154: Temple Google Place IDs](../10-implementations/track-154-temple-google-place-ids.md) | Evidence record |
+| [TRACK-153: Rasika Lakshana Facets](../10-implementations/track-153-rasika-lakshana-facets.md) | Evidence record |
+| [TRACK-150: Rasika Collections & Reader Cycle Context](../10-implementations/track-150-rasika-collections.md) | Evidence record |
+| [TRACK-147: Tyagaraja Corpus Concordance & Musicological Classification](../10-implementations/track-147-tyagaraja-musicological-classification.md) | Evidence record |
+| [TRACK-145: Dikshitar Kshetra & Musicological Metadata Enrichment](../10-implementations/track-145-dikshitar-kshetra-musicological-metadata.md) | Evidence record |
+| [TRACK-144: Rasika Field Feedback & Catalogue Harmonization](../10-implementations/track-144-rasika-field-feedback.md) | Evidence record |
 | [Platform change records](./../10-implementations/01-platform/README.md) | Navigation |
 | [Dependency Updates (Feb 2026) Implementation Summary](./../10-implementations/01-platform/dependency-updates-feb-2026.md) | Evidence record |
 | [Environment Variable & Config Standardization Implementation Summary](./../10-implementations/01-platform/environment-variable-standardization.md) | Evidence record |

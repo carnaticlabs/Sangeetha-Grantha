@@ -2,7 +2,7 @@
 |:---|:---|
 | **Status** | Active |
 | **Version** | 1.37.0 |
-| **Last Updated** | 2026-11-02 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 
 # Conductor Tracks Registry
@@ -163,6 +163,8 @@
 | [TRACK-157](./tracks/TRACK-157-macro-search-followups.md) | Macro Search Follow-ups | Completed |
 | [TRACK-158](./tracks/TRACK-158-mobile-preview.md) | Mobile Preview (Admin Web) | Completed |
 | [TRACK-159](./tracks/TRACK-159-lexical-lyric-search-and-raga-picker.md) | Lexical Lyric Search and Searchable Raga Picker | Completed |
+| [TRACK-160](./tracks/TRACK-160-carnatic-knowledge-graph.md) | Carnatic knowledge graph | Completed |
+| [TRACK-161](./tracks/TRACK-161-raga-wheel.md) | Rāga wheel and tradition comparison | In Progress — Implementation verified, provisional readings awaiting review |
 
 ## 3. Deprecated Tracks
 - [TRACK-066](tracks/TRACK-066-sarvam-pdf-extraction.md): Sarvam API PDF Extraction Test (Completed)

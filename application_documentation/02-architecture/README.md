@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.4.0 |
-| **Last Updated** | 2026-12-01 |
+| **Version** | 1.5.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Navigation |
 
@@ -15,6 +15,7 @@ Start with [System architecture](./backend-system-design.md) and [Technology own
 ## In this section
 
 - [System architecture](./backend-system-design.md)
+- [Catalogue relationships](./backend-system-design.md#catalogue-relationships) covers the Sangati projection and browser-side family lookup
 - [Carnatic audio recognition in Rasika (draft design)](./carnatic-audio-recognition.md)
 - [Decisions](./decisions/README.md)
 - [Architecture Diagrams](./diagrams/README.md)

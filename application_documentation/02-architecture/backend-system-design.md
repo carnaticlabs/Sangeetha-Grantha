@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.4.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.5.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -75,6 +75,12 @@ Routes delegate to services and repositories. Database operations run inside `Da
 JWT claims derive roles from storage. Main admin routes require `grp_sangita_admin`; dashboard statistics have an explicit optional-auth route. Token provisioning and password hashing do not imply an interactive password login. See [authentication](../00-meta/quick-reference-auth.md).
 
 Reference resolution uses canonical metadata and aliases. Raga identity uses match keys with mela context, alias-key collision protection, and a curator queue. [Raga identity](../04-database/raga-identity.md) explains the model and actions.
+
+### Catalogue relationships
+
+[Sangati](../10-implementations/track-160-sangati.md) projects published works and reference links from PostgreSQL. The service searches typed nodes, pages neighbourhoods and finds one shortest route by edge count. The full projection is built before paging. Indexed keywords can lag edits. Current evidence and decision history are read separately for the chosen work.
+
+[Deity decisions](../06-backend/mutation-handlers.md#published-deity-decisions) pass through a version check and an audited transaction. The [rāga explorer](../10-implementations/track-161-raga-wheel.md) groups the existing reference response in the browser. Scheme labels are local reference data and create no graph edges.
 
 ## Ingestion and history
 
