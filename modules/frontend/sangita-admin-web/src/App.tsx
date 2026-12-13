@@ -20,6 +20,8 @@ import MobilePreview from './pages/MobilePreview';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from './hooks/useTheme';
 
+const SangatiPage = lazy(() => import('./pages/SangatiPage'));
+
 // Sourcing module — lazy-loaded for code splitting
 const SourcingLayout = lazy(() => import('./components/sourcing/SourcingLayout'));
 const SourcingDashboardPage = lazy(() => import('./pages/sourcing/SourcingDashboardPage'));
@@ -60,6 +62,7 @@ const App: React.FC = () => {
                   <Route path="/login" element={<Login />} />
                   <Route path="/" element={<Dashboard />} />
                   <Route path="/krithis" element={<KrithiList />} />
+                  <Route path="/sangati" element={<Suspense fallback={<p>Loading Sangati…</p>}><SangatiPage /></Suspense>} />
                   <Route path="/krithis/new" element={<KrithiEditor />} />
                   <Route path="/krithis/:id" element={<KrithiEditor />} />
                   <Route path="/mobile-preview" element={<MobilePreview />} />

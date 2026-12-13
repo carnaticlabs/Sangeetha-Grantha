@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.2.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.3.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -17,6 +17,8 @@ Authorization belongs at the server boundary. Public catalogue DTOs, JWT identit
 The mounted login exchange is `/v1/auth/token`, using the configured admin token and an existing user identity. JWT roles come from storage. `/v1/auth/refresh` requires a valid JWT and reloads assignments. Main admin routes require `grp_sangita_admin`; the dashboard-statistics route is an explicit optional-auth exception.
 
 Account provisioning stores an argon2id password hash. Interactive password login, OAuth/OTP, and fine-grained editor/reviewer tiers remain separate work. See [authentication](../00-meta/quick-reference-auth.md) and [Routing](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/plugins/Routing.kt).
+
+The [Sangati route group](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/routes/SangatiRoutes.kt) additionally checks the actor’s active status and current administrator role in storage. Test revoked membership with an otherwise valid JWT. A published node in the graph does not confer public access to the evidence, queue or decision history.
 
 ## Public visibility
 

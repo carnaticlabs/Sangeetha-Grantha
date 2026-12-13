@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.1.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.2.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Design reference |
 
@@ -16,6 +16,10 @@
 
 ---
 
+
+## Current implementation
+
+[TRACK-160](../../10-implementations/track-160-sangati.md) delivered [Sangati](../../05-frontend/admin-web/sangati.md) for administrators using a PostgreSQL projection, paged neighbourhoods, a list alternative and bounded shortest paths. The component choices, performance targets and rollout below belong to the original proposal. Use the [API contract](../../03-api/api-contract.md#sangati-curator-graph-track-160) for the mounted routes.
 
 ## 1. Executive Summary
 

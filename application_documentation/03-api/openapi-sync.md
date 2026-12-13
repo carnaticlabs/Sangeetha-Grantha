@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.3.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.4.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -17,6 +17,8 @@ The [OpenAPI document](../../openapi/sangita-grantha.openapi.yaml), shared DTOs,
 V2 mounts discovery, compositions, composition lyrics, ragas, and composers. Tala, deity, temple, language, and musical-form directories remain later-release scope. Authentication uses `/v1/auth/token` and `/v1/auth/refresh`, not an assumed `/v1/admin/login` path.
 
 The [API contract](./api-contract.md) provides the current human-readable guide and source links. This documentation refresh does not silently remove future schemas from the machine contract.
+
+The six Sangati operations in OpenAPI correspond to [SangatiRoutes](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/routes/SangatiRoutes.kt). Check the queue, search, neighbourhood, path, work detail and decision receipt against [Sangati DTOs](../../modules/shared/domain/src/commonMain/kotlin/com/sangita/grantha/shared/domain/model/SangatiDtos.kt). The wheel reuses `GET /v1/ragas`. Its local comparison dataset adds no operation.
 
 ## Change checklist
 

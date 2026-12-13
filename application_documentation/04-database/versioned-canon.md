@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.0.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.1.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -45,6 +45,10 @@ The revision repository exposes append, snapshot, latest, history, and as-of pro
 The model records transaction-time history: when a revision entered the system. It does not yet establish a separate scholarly valid-time timeline. A curator edit can be attributed to its user without claiming that newly written text came from an extraction. Source/extraction links remain meaningful evidence, not fields to fill with guesses.
 
 The public catalogue serves current reader DTOs. A stored revision model does not imply a public revision-history endpoint or a complete history-browser UI; no such route is mounted in the current public catalogue.
+
+### Published deity attribution
+
+A [Sangati decision](./schema.md#sangati-track-160-v71) that changes the primary deity snapshots the new state as `CURATOR_EDIT` with the decision ID in its reason. A proposal or verification with unchanged deity still has decision and audit history. To undo an eligible link change, record a reversal through Sangati so the restored value and intervening history remain traceable.
 
 ## Correct source content through the pipeline
 

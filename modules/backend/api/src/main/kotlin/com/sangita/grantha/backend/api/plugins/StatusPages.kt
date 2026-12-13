@@ -13,6 +13,9 @@ data class ErrorResponse(val message: String)
 
 fun Application.configureStatusPages() {
     install(StatusPages) {
+        exception<com.sangita.grantha.backend.dal.repositories.SangatiConflict> { call, cause ->
+            call.respond(HttpStatusCode.Conflict, ErrorResponse(cause.message.orEmpty()))
+        }
         exception<IllegalArgumentException> { call, cause ->
             call.respond(HttpStatusCode.BadRequest, ErrorResponse(cause.message ?: "Invalid request"))
         }

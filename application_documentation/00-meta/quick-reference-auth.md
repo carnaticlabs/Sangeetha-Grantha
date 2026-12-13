@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.2.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.3.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -42,6 +42,8 @@ Authorization: Bearer <token>
 ```
 
 `POST /v1/auth/refresh` requires a valid JWT and reloads the user's role assignments. Main admin routes require `grp_sangita_admin`; authentication alone is insufficient. Dashboard statistics are an explicit optional-auth exception in [Routing.kt](../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/plugins/Routing.kt).
+
+[Sangati](../05-frontend/admin-web/sangati.md) checks active account status and current admin membership on each protected request. For a 403, check both in storage even if the token was issued before the role changed.
 
 ## Configuration
 

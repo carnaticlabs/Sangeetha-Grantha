@@ -10,6 +10,7 @@ const Sidebar: React.FC<SidebarProps> = () => {
   const navItems = [
     { id: ViewState.DASHBOARD, label: 'Dashboard', icon: 'dashboard' },
     { id: ViewState.KRITHIS, label: 'Kritis', icon: 'music_note' }, // Icon updated to match reference
+    { id: ViewState.SANGATI, label: 'Sangati', icon: 'graph_3' },
     { id: ViewState.REFERENCE, label: 'Reference Data', icon: 'library_books' }, // Icon updated
     { id: ViewState.IMPORTS, label: 'Imports', icon: 'upload_file' },
     { id: ViewState.BULK_IMPORT, label: 'Add Compositions', icon: 'inventory_2' },
@@ -38,6 +39,7 @@ const Sidebar: React.FC<SidebarProps> = () => {
           switch (item.id) {
             case ViewState.DASHBOARD: path = '/'; break;
             case ViewState.KRITHIS: path = '/krithis'; break;
+            case ViewState.SANGATI: path = '/sangati'; break;
             case ViewState.REFERENCE: path = '/reference'; break;
             case ViewState.IMPORTS: path = '/imports'; break;
             case ViewState.BULK_IMPORT: path = '/bulk-import'; break;

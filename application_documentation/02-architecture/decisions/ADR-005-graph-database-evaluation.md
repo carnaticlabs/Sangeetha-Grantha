@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.1.0 |
-| **Last Updated** | 2026-09-10 |
+| **Version** | 1.2.0 |
+| **Last Updated** | 2026-12-13 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Decision record |
 
@@ -15,6 +15,10 @@
 
 
 > **Deciders**: Platform Team, Backend Team
+
+## Implementation note · 13 December 2026
+
+[TRACK-160](../../10-implementations/track-160-sangati.md) retained PostgreSQL as the source of catalogue relationships. The [Sangati service](../../../modules/backend/api/src/main/kotlin/com/sangita/grantha/backend/api/services/SangatiService.kt) computes shortest paths by breadth-first traversal in Kotlin. The console renders the [graph and list in React](../../../modules/frontend/sangita-admin-web/src/components/sangati/ConnectionGraph.tsx). The recursive CTE and Cytoscape.js choices below describe the original design.
 
 ## Context
 
