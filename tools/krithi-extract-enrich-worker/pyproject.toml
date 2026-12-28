@@ -15,7 +15,7 @@ dependencies = [
     "pytesseract>=0.3.10",      # Tesseract OCR wrapper
 
     # Indic text processing
-    "indic-transliteration>=2.3.0",  # Script conversion (Devanagari ↔ Tamil/Telugu/etc.)
+    "indic-transliteration>=2.3.0,<2.5",  # Script conversion. 2.5+ ships only manylinux x86_64 wheels.
 
     # Data validation
     "pydantic>=2.6.0",          # Schema validation for canonical extraction format

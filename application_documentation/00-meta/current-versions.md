@@ -1,8 +1,8 @@
 | Metadata | Value |
 |:---|:---|
 | **Status** | Active |
-| **Version** | 1.11.1 |
-| **Last Updated** | 2026-12-06 |
+| **Version** | 1.12.0 |
+| **Last Updated** | 2026-12-28 |
 | **Author** | Sangeetha Grantha Team |
 | **Document Type** | Current guide |
 
@@ -40,8 +40,8 @@
 | Library | Version | Purpose |
 |---------|---------|---------|
 | Kotlin | `2.5.0` | Language version |
-| Ktor | `3.6.2` | HTTP server & client framework |
-| Exposed | `1.6.1` | SQL ORM (DSL-based) |
+| Ktor | `3.6.3` | HTTP server & client framework |
+| Exposed | `1.6.2` | SQL ORM (DSL-based) |
 | Koin | `4.2.2` | Dependency injection |
 
 ### Kotlinx Libraries
@@ -49,7 +49,7 @@
 | Library | Version | Purpose |
 |---------|---------|---------|
 | Coroutines | `1.11.0` | Async programming |
-| DateTime | `0.8.0` | Cross-platform date/time (TRACK-142; Instant already on `kotlin.time`) |
+| DateTime | `0.9.0` | Cross-platform date/time (TRACK-142; Instant already on `kotlin.time`) |
 | Serialization JSON | `1.13.0` | JSON serialization |
 
 ### Database & Infrastructure
@@ -58,17 +58,17 @@
 |---------|---------|---------|
 | PostgreSQL Driver | `42.7.15` | JDBC driver (CVE-2026-54291 fix) |
 | HikariCP | `7.1.0` | Connection pooling |
-| Logback | `1.6.8` | Logging framework |
+| Logback | `1.6.10` | Logging framework |
 | Logstash Encoder | `9.0` | JSON log formatting |
 | Commons CSV | `1.14.1` | CSV parsing |
-| dotenv-kotlin | `6.5.1` | Environment variable loading |
+| dotenv-kotlin | `6.6.0` | Environment variable loading |
 
 ### Security & Auth
 
 | Library | Version | Purpose |
 |---------|---------|---------|
 | JWT (Auth0) | `4.6.2` | JWT token handling |
-| Google Auth | `1.59.0` | OAuth2 (future SSO) |
+| Google Auth | `1.61.0` | OAuth2 (future SSO) |
 | password4j | `1.8.4` | argon2id password hashing (TRACK-114) |
 
 ### Build & Packaging
@@ -76,7 +76,7 @@
 | Library | Version | Purpose |
 |---------|---------|---------|
 | Shadow Plugin | `9.6.1` | Fat JAR packaging |
-| Micrometer | `1.18.0` | Metrics & monitoring |
+| Micrometer | `1.18.1` | Metrics & monitoring |
 
 ### Testing
 
@@ -98,7 +98,7 @@
 |---------|---------|---------|
 | React | `19.3.1` | UI framework |
 | TypeScript | `6.0.x` | Type-safe JavaScript (TypeScript 7 deferred — no programmatic API until 7.1) |
-| Vite | `8.4.1` | Build tool & dev server (Rolldown bundler) |
+| Vite | `8.4.4` | Build tool & dev server (Rolldown bundler) |
 
 ### Styling & UI
 
@@ -110,16 +110,16 @@
 
 | Library | Version | Purpose |
 |---------|---------|---------|
-| React Router | `7.18.7` | Client-side routing |
-| TanStack Query | `5.108.5` | Data fetching & caching |
+| React Router | `7.18.8` | Client-side routing |
+| TanStack Query | `5.108.9` | Data fetching & caching |
 
 ### Development & Testing
 
 | Library | Version | Purpose |
 |---------|---------|---------|
-| ESLint | `10.16.0` | Code linting (via `bun run`; needs Bun runtime). `eslint-plugin-react-hooks` pinned **7.0.1** — 7.1.1's `react-hooks/immutability` still errors on BulkImport/CuratorReview (TRACK-135 loading-loop). |
+| ESLint | `10.17.0` | Code linting (via `bun run`; needs Bun runtime). `eslint-plugin-react-hooks` pinned **7.0.1** — 7.1.1's `react-hooks/immutability` still errors on BulkImport/CuratorReview (TRACK-135 loading-loop). |
 | Vitest | `5.1.2` | Unit testing |
-| Playwright | `1.65.2` | E2E testing |
+| Playwright | `1.66.1` | E2E testing |
 
 ---
 
@@ -133,15 +133,15 @@
 
 | Library | Version | Purpose |
 |---------|---------|---------|
-| PyMuPDF | `2.2` | Primary PDF text extraction |
+| PyMuPDF | `2.3` | Primary PDF text extraction |
 | pdfplumber | `0.11.11` | Tabular PDF extraction fallback |
 | pytesseract | `0.3.13` | Tesseract OCR wrapper |
-| indic-transliteration | `2.3.108` | Script conversion (Devanagari ↔ Tamil/Telugu/etc.) |
+| indic-transliteration | `2.3.117` | Script conversion (Devanagari ↔ Tamil/Telugu/etc.). Floor `>=2.3.0,<2.5` — 2.5+ ships only manylinux x86_64 wheels |
 | Pydantic | `2.14.4` | Schema validation |
 | Pydantic Settings | `2.16.4` | Environment-based config validation |
-| psycopg | `3.3.9` | PostgreSQL driver (async-capable) |
-| google-genai | `>=2.0.0` (resolved `3.7.0`, extra `httpx`) | Unified Gemini SDK. 3.0 defaults to httpx2 and Developer API `v1`; the worker passes an httpx client and `api_version="v1beta"` so respx stubs and existing model routes stay in place (TRACK-124) |
-| RapidFuzz | `3.14.7` | Fast fuzzy matching |
+| psycopg | `3.3.10` | PostgreSQL driver (async-capable) |
+| google-genai | `>=2.0.0` (resolved `3.12.0`, extra `httpx`) | Unified Gemini SDK. 3.0 defaults to httpx2 and Developer API `v1`; the worker passes an httpx client and `api_version="v1beta"` so respx stubs and existing model routes stay in place (TRACK-124) |
+| RapidFuzz | `4.0.1` | Fast fuzzy matching |
 | HTTPX | `0.29.0` | Async HTTP client |
 | BeautifulSoup4 | `4.15.0` | HTML parsing |
 | structlog | `26.1.0` | Structured JSON logging |
@@ -152,14 +152,14 @@
 | Library | Version | Purpose |
 |---------|---------|---------|
 | pytest | `9.2.0` | Test framework |
-| Ruff | `0.17.6` | Linter & formatter |
-| mypy | `2.4.1` | Static type checker |
+| Ruff | `0.17.8` | Linter & formatter |
+| mypy | `2.5.0` | Static type checker |
 
 ### Migration Tool
 
 | Component | Version | Notes |
 |---------|---------|---------|
-| Flyway Community | `13.13.0` | Single migration engine ([ADR-013](../02-architecture/decisions/ADR-013-db-migration-with-flyway.md)). Make/dev/CI via `flyway/flyway:13.13.0-alpine`; Kotlin Testcontainers via the Flyway JVM API. Pinned in `gradle/libs.versions.toml` (`flyway`), `compose.yaml`, CI, and the worker integration `FLYWAY_IMAGE`. |
+| Flyway Community | `13.15.0` | Single migration engine ([ADR-013](../02-architecture/decisions/ADR-013-db-migration-with-flyway.md)). Make/dev/CI via `flyway/flyway:13.15.0-alpine`; Kotlin Testcontainers via the Flyway JVM API. Pinned in `gradle/libs.versions.toml` (`flyway`), `compose.yaml`, CI, and the worker integration `FLYWAY_IMAGE`. |
 
 Migrations are standardized on **Flyway Community** ([ADR-013](../02-architecture/decisions/ADR-013-db-migration-with-flyway.md)). The previous Python tool (`tools/db-migrate`, psycopg `>=3.1`) is superseded and archived (`archive/tools/db-migrate/`, TRACK-110).
 
@@ -185,7 +185,9 @@ Shared integration-test infrastructure (`IntegrationTestBase`, `SangitaPostgres`
 | JetBrains Lifecycle (KMP) | `2.11.0` | `lifecycle-runtime-compose` / `lifecycle-viewmodel-compose` companion to CMP 1.13 (TRACK-138) |
 | JetBrains Navigation Event (KMP) | `1.1.0` | `navigationevent-compose` companion to CMP 1.13; `NavigationEventHandler` replaces deprecated Compose `BackHandler` (TRACK-142) |
 | Android Gradle Plugin | `9.5.3` | Android build (Gradle wrapper `9.7.1`, which meets AGP 9.5's Gradle 9.6.0 floor; Android Studio Rabbit 2 / 2026.2.2 or newer) |
-| Ktor Client | `3.6.2` | HTTP client |
+| activity-compose | `1.13.1` | Android Compose activity host |
+| core-ktx | `1.20.0` | AndroidX Core KTX |
+| Ktor Client | `3.6.3` | HTTP client |
 
 ---
 
@@ -195,7 +197,7 @@ Shared integration-test infrastructure (`IntegrationTestBase`, `SangitaPostgres`
 
 | Library | Version | Purpose |
 |---------|---------|---------|
-| Google Auth | `1.59.0` | SSO integration (future) |
+| Google Auth | `1.61.0` | SSO integration (future) |
 
 ---
 
@@ -211,6 +213,7 @@ Shared integration-test infrastructure (`IntegrationTestBase`, `SangitaPostgres`
 
 | Date | Change |
 |------|--------|
+| 2026-12-20 | Dependency refresh: Ktor 3.6.2→3.6.3, Exposed 1.6.1→1.6.2, Logback 1.6.8→1.6.10, Micrometer 1.18.0→1.18.1, activity-compose 1.13.0→1.13.1, core-ktx 1.19.1→1.20.0, dotenv-kotlin 6.5.1→6.6.0, Google Auth 1.59.0→1.61.0, kotlinx-datetime 0.8.0→0.9.0, Flyway 13.13.0→13.15.0 (catalog + Compose + CI + worker `FLYWAY_IMAGE`). Frontend: Vite 8.4.1→8.4.4, Playwright 1.65.2→1.66.1, TanStack Query 5.108.5→5.108.9, React Router 7.18.7→7.18.8, ESLint 10.16.0→10.17.0, typescript-eslint 8.74.0→8.76.0, PostCSS 8.5.34→8.5.35, @testing-library/user-event 14.6.14→14.6.15, @types/node 26.6.11→26.6.12, @types/react 19.3.3→19.3.4. Worker lock: PyMuPDF 2.2→2.3 (`pymupdf-layout` and `pymupdf4llm` followed to 2.3), google-genai 3.7.0→3.12.0, rapidfuzz 3.14.7→4.0.1, psycopg 3.3.9→3.3.10, ruff 0.17.6→0.17.8, mypy 2.4.1→2.5.0, indic-transliteration 2.3.108→2.3.117. indic-transliteration 2.7.4 is held: 2.5+ ships only manylinux x86_64 wheels, so the floor is now `>=2.3.0,<2.5`. Still held: TypeScript 7, jsdom 30.0.1, eslint-plugin-react-hooks 7.0.1. |
 | 2026-12-06 | Dependency refresh: Kotlin 2.4.21→2.5.0, Compose Multiplatform 1.12.2→1.13.0 (material3 1.9.0→1.13.0; Android compileSdk 37→37.1 on the app and presentation modules), Google Auth 1.58.0→1.59.0, MockK 1.14.12→1.14.13. Frontend: Vite 8.4.0→8.4.1, Playwright 1.65.1→1.65.2, TanStack Query 5.108.4→5.108.5, @vitejs/plugin-react 6.3.0→6.3.1, autoprefixer 10.7.0→10.7.1, @testing-library/user-event 14.6.13→14.6.14, ESLint 10.15.0→10.16.0, globals 17.14.0→17.15.0. Worker lock: indic-transliteration 2.3.83→2.3.108, pydantic-settings 2.16.3→2.16.4, rapidfuzz 3.14.6→3.14.7, google-genai 3.6.1→3.7.0. Floors in `pyproject.toml` were unchanged. Still held: TypeScript 7, jsdom 30.0.1, eslint-plugin-react-hooks 7.0.1. |
 | 2026-11-27 | Dependency refresh: AGP 9.5.2→9.5.3, Ktor 3.6.1→3.6.2 (catalog pin, 26 entries). Frontend: Vite 8.3.8→8.4.0, Vitest 5.1.1→5.1.2, React Router 7.18.6→7.18.7, PostCSS 8.5.33→8.5.34, @types/node 26.6.6→26.6.11, @types/react 19.3.0→19.3.3. Worker lock: indic-transliteration 2.3.82→2.3.83, httpx 0.28.1→0.29.0, PyMuPDF 2.1→2.2 (`pymupdf-layout` and `pymupdf4llm` followed to 2.2). Floors in `pyproject.toml` were unchanged. Vitest 5.1.2 guards the `channel.unref` call that failed under Bun; the `pool: 'threads'` override is retained but no longer required. Still held: TypeScript 7, jsdom 30.0.1, eslint-plugin-react-hooks 7.0.1. |
 | 2026-11-25 | Removed the JetBrains Space Compose repository (`maven.pkg.jetbrains.space`) from `settings.gradle.kts` and `tools/check-library-versions.py`: the host stopped resolving, which failed Gradle plugin resolution in CI. Stable Compose artifacts resolve from the remaining repositories. |
